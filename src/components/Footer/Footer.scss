@@ -1,45 +1,100 @@
-@use '../../customfiles/customcolors/customColorsV1' as colors;
+// Footer: deep teal band (distinct from the slate CTA band above it), set apart
+// by top spacing + rounded top corners. White brand, soft cyan-tinted links.
+
+.app-footer-lead {
+  // the gap between the last section and the footer, with a labelled divider
+  padding: 56px 24px;
+
+  .section-divider { margin-bottom: 0; }
+}
 
 .app-footer {
-  margin-top: 40px;
-  padding: 56px 24px 36px;
-  text-align: center;
-  background: linear-gradient(180deg, rgba(245, 246, 255, 0) 0%, colors.$brand-wash 100%);
-  border-top: 1px solid var(--hora-line);
+  position: relative;
+  overflow: hidden;
+  margin-top: 0;
+  padding: 68px 40px 44px;
+  text-align: left;
+  background:
+    radial-gradient(50% 90% at 85% 0%, rgba(103, 232, 249, 0.18) 0%, transparent 65%),
+    linear-gradient(160deg, #0b3a4a 0%, #0c4a5c 55%, #0a3340 100%);
+  color: #cfe9ef;
+}
+
+.app-footer__art {
+  position: absolute;
+  left: 3%;
+  bottom: -10px;
+  width: 340px;
+  max-width: 30%;
+  opacity: 0.12;
+  filter: brightness(0) invert(1);
+  pointer-events: none;
+  user-select: none;
 }
 
 .app-footer__container {
+  position: relative;
+  z-index: 1;
   max-width: 1280px;
+  min-height: 300px;
   margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+
+.app-footer__left {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
+}
+
+// everything else lives on the right, stacked and right-aligned
+.app-footer__right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 28px;
+  text-align: right;
 }
 
 .app-footer__brand {
   font-weight: 800;
-  font-size: 26px;
+  font-size: 28px;
   letter-spacing: -0.03em;
-  margin-bottom: 14px;
-  color: colors.$navy;
+  color: #fff;
 }
 
 .app-footer__links {
   display: flex;
-  justify-content: center;
+  justify-content: flex-end;
   flex-wrap: wrap;
-  gap: 28px;
-  margin-bottom: 24px;
+  gap: 12px 32px;
+}
+
+.app-footer__link {
+  font-size: 14px;
+  font-weight: 600;
+  color: #d3eef4;
+  text-decoration: none;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: #67e8f9;
+  }
 }
 
 .app-footer__badge {
   display: flex;
-  justify-content: center;
+  justify-content: flex-end;
   align-items: center;
-  margin-bottom: 18px;
 
   a {
     display: inline-block;
+    padding: 6px 10px;
+    border-radius: 12px;
+    background: #fff;
+    line-height: 0;
     transition: transform 0.2s ease;
 
     &:hover {
@@ -48,26 +103,75 @@
   }
 
   img {
-    width: 250px;
-    height: 54px;
+    width: 230px;
+    height: auto;
     display: block;
   }
 }
 
-.app-footer__link {
-  font-size: 14px;
-  font-weight: 600;
-  color: colors.$slate-600;
-  text-decoration: none;
-  transition: color 0.2s ease;
+.app-footer__legal {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  padding-top: 22px;
+  width: 100%;
+  max-width: 460px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
 
-  &:hover {
-    color: colors.$brand-dark;
+.app-footer__copy,
+.app-footer__made {
+  margin: 0;
+  color: #8fbcc8;
+  font-size: 14px;
+}
+
+.app-footer__made {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  color: #eafafd;
+}
+
+// waving flag: slices bob with staggered delays, shade follows the wave
+.india-flag {
+  width: 38px;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.35));
+
+  &__slice {
+    animation: india-wave 1.8s ease-in-out infinite;
+  }
+
+  &__shade {
+    opacity: 0;
+    animation: india-shade 1.8s ease-in-out infinite;
   }
 }
 
-.app-footer__copy {
-  margin: 0;
-  color: colors.$slate-400;
-  font-size: 14px;
+@keyframes india-wave {
+  0%, 100% { transform: translateY(-1.7px); }
+  50% { transform: translateY(1.7px); }
+}
+
+@keyframes india-shade {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 0.22; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .india-flag__slice, .india-flag__shade { animation: none; }
+}
+
+@media (max-width: 860px) {
+  .app-footer { padding: 52px 24px 32px; }
+  .app-footer__container { grid-template-columns: 1fr; min-height: 0; gap: 28px; }
+  .app-footer__right { align-items: flex-start; text-align: left; }
+  .app-footer__links, .app-footer__badge { justify-content: flex-start; }
+  .app-footer__legal { align-items: flex-start; max-width: none; }
+  .app-footer__art { display: none; }
+  .app-footer-lead { padding: 40px 20px; }
 }

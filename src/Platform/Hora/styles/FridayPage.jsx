@@ -28,7 +28,7 @@ import dataAnalyticsSvg from '../../../assets/illustrations/undraw_data_analytic
 import codeReviewSvg from '../../../assets/illustrations/undraw_code_review.svg';
 import launchShipSvg from '../../../assets/illustrations/undraw_launch_ship.svg';
 
-const FridayStoryboard = lazy(() => import('../../../components/FridayStoryboard'));
+const FridayVideoDemo = lazy(() => import('../../../components/FridayVideoDemo/FridayVideoDemo'));
 
 export default function FridayPage() {
   const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
@@ -157,14 +157,14 @@ export default function FridayPage() {
       </section>
 
       {/* Interactive Storyboard Showcase (Deep-Dive 7-Step Pipeline Simulation) */}
-      <section id="interactive-storyboard" style={{ padding: '40px 0', background: '#ffffff' }}>
-        <Suspense fallback={<div style={{ minHeight: '400px', background: '#ffffff' }} />}>
-          <FridayStoryboard 
+      <section id="interactive-storyboard">
+        <Suspense fallback={<div style={{ minHeight: '640px' }} />}>
+          <FridayVideoDemo
             scenes={FRIDAY_TECHNICAL_SCENES}
             heading="The Deterministic Engine in Action"
             subtitle="Follow ticket HOR-214 through Friday's complete seven-step evaluation pipeline, from manifest inspection to automated standup reporting."
             badge="Interactive Pipeline Simulation"
-            showArticleLink={false}
+            articleHref={null}
           />
         </Suspense>
       </section>

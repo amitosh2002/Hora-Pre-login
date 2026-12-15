@@ -6,14 +6,13 @@ import { motion } from 'framer-motion';
 import DataVizGraphic from './DataVizGraphic';
 import HeroGraphic from '../../../components/Graphics/HeroGraphic';
 import './styles/HoraServicesIntro.scss';
-import { FRIDAY_LANDING_SCENES } from '../../../components/FridayStoryboard';
 
 import teamCollabSvg from '../../../assets/illustrations/undraw_team-collaboration_phnf.svg';
 import liveCollabSvg from '../../../assets/illustrations/undraw_live-collaboration_i8an.svg';
 import buildingWebsitesSvg from '../../../assets/illustrations/undraw_building-websites_k2zp.svg';
 import launchShipSvg from '../../../assets/illustrations/undraw_launch_ship.svg';
 
-const FridayStoryboard = lazy(() => import('../../../components/FridayStoryboard'));
+const FridayVideoDemo = lazy(() => import('../../../components/FridayVideoDemo/FridayVideoDemo'));
 
 export default function HoraServicesIntro() {
   const [isDemoOpen, setIsDemoOpen] = useState(false);
@@ -238,14 +237,8 @@ export default function HoraServicesIntro() {
       </section>
 
       {/* Friday Storyboard Showcase (Landing High-Velocity Tour) */}
-      <Suspense fallback={<div style={{ minHeight: '400px', background: '#ffffff' }} />}>
-        <FridayStoryboard 
-          scenes={FRIDAY_LANDING_SCENES}
-          heading="Meet Friday, the PM that speaks fluent git."
-          subtitle="Friday reads each ticket, checks who has room, and recommends an owner with verified code context. Anything uncertain waits for you."
-          badge="Sprint Automation Engine"
-          showArticleLink={true}
-        />
+      <Suspense fallback={<div style={{ minHeight: '640px' }} />}>
+        <FridayVideoDemo />
       </Suspense>
 
       {/* Ambient Ticker */}
