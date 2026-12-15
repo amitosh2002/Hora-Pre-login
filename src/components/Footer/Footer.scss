@@ -1,11 +1,11 @@
 @use '../../customfiles/customcolors/customColorsV1' as colors;
 
 .app-footer {
-  padding: 50px 24px 36px;
+  margin-top: 40px;
+  padding: 56px 24px 36px;
   text-align: center;
-  background: colors.$slate-50;
-  border-top: 1px solid colors.$slate-200;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: linear-gradient(180deg, rgba(245, 246, 255, 0) 0%, colors.$brand-wash 100%);
+  border-top: 1px solid var(--hora-line);
 }
 
 .app-footer__container {
@@ -17,18 +17,18 @@
 }
 
 .app-footer__brand {
-  font-weight: 900;
-  font-size: 24px;
-  letter-spacing: -0.05em;
-  margin-bottom: 12px;
-  color: colors.$primary;
+  font-weight: 800;
+  font-size: 26px;
+  letter-spacing: -0.03em;
+  margin-bottom: 14px;
+  color: colors.$navy;
 }
 
 .app-footer__links {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 24px;
+  gap: 28px;
   margin-bottom: 24px;
 }
 
@@ -36,7 +36,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  margin-bottom: 16px;
+  margin-bottom: 18px;
 
   a {
     display: inline-block;
@@ -57,12 +57,12 @@
 .app-footer__link {
   font-size: 14px;
   font-weight: 600;
-  color: colors.$slate-500;
+  color: colors.$slate-600;
   text-decoration: none;
   transition: color 0.2s ease;
 
   &:hover {
-    color: colors.$primary;
+    color: colors.$brand-dark;
   }
 }
 

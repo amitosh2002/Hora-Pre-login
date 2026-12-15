@@ -17,7 +17,7 @@ export default function DataVizGraphic() {
       
       const isHighlighted = Math.random() > 0.85;
       const size = isHighlighted ? 6 : 4;
-      const color = isHighlighted ? '#ff2d88' : '#cbd5e1';
+      const color = isHighlighted ? '#6366f1' : '#cbd5e1';
 
       nodes.push(
         <motion.circle 
@@ -86,11 +86,11 @@ export default function DataVizGraphic() {
         <circle cx="190" cy="140" r="6" fill="#cbd5e1" />
         <circle cx="210" cy="140" r="6" fill="#cbd5e1" />
 
-        <path d="M 180 230 Q 250 160 320 200 T 420 180" fill="none" stroke="#2b395f" strokeWidth="3" strokeLinecap="round" />
-        <circle cx="420" cy="180" r="5" fill="#2b395f" />
+        <path d="M 180 230 Q 250 160 320 200 T 420 180" fill="none" stroke="#1e1b4b" strokeWidth="3" strokeLinecap="round" />
+        <circle cx="420" cy="180" r="5" fill="#1e1b4b" />
         
-        <path d="M 180 260 Q 230 220 280 250 T 400 210" fill="none" stroke="#ff2d88" strokeWidth="3" strokeLinecap="round" />
-        <circle cx="400" cy="210" r="5" fill="#ff2d88" />
+        <path d="M 180 260 Q 230 220 280 250 T 400 210" fill="none" stroke="#6366f1" strokeWidth="3" strokeLinecap="round" />
+        <circle cx="400" cy="210" r="5" fill="#6366f1" />
 
         <rect x="180" y="180" width="40" height="6" rx="3" fill="#e2e8f0" />
         <rect x="180" y="195" width="80" height="6" rx="3" fill="#f1f5f9" />

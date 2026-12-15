@@ -21,7 +21,7 @@ export default function SecurityTrustGraphic() {
         <path d="M 300 80 L 380 115 L 380 195 Q 380 260 300 295 Q 220 260 220 195 L 220 115 Z" fill="#f8fafc" />
         
         {/* Shield Emblem */}
-        <path d="M 265 190 L 290 215 L 340 160" fill="none" stroke="#2b395f" strokeWidth="10" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M 265 190 L 290 215 L 340 160" fill="none" stroke="#1e1b4b" strokeWidth="10" strokeLinecap="round" strokeLinejoin="round" />
 
         {/* Floating Data UI Elements */}
         {/* Element 1 */}
@@ -44,8 +44,8 @@ export default function SecurityTrustGraphic() {
         {/* Element 3 (Lock) */}
         <g transform="translate(360, 90)">
           <rect x="0" y="0" width="40" height="40" rx="8" fill="#fff" stroke="#e2e8f0" strokeWidth="1" filter="drop-shadow(0 10px 20px rgba(0,0,0,0.05))" />
-          <rect x="12" y="20" width="16" height="12" rx="2" fill="#ff2d88" />
-          <path d="M 16 20 L 16 14 Q 16 10 20 10 Q 24 10 24 14 L 24 20" fill="none" stroke="#ff2d88" strokeWidth="2" />
+          <rect x="12" y="20" width="16" height="12" rx="2" fill="#6366f1" />
+          <path d="M 16 20 L 16 14 Q 16 10 20 10 Q 24 10 24 14 L 24 20" fill="none" stroke="#6366f1" strokeWidth="2" />
         </g>
 
         </g>

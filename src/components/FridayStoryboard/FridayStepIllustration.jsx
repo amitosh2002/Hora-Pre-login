@@ -20,9 +20,9 @@ export default function FridayStepIllustration({ sceneIndex, scene, progress = 0
               <stop offset="100%" stopColor="#f8fafc" />
             </linearGradient>
             <linearGradient id="laserBeamGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="rgba(139, 92, 246, 0)" />
-              <stop offset="50%" stopColor="rgba(139, 92, 246, 0.9)" />
-              <stop offset="100%" stopColor="rgba(139, 92, 246, 0)" />
+              <stop offset="0%" stopColor="rgba(99, 102, 241, 0)" />
+              <stop offset="50%" stopColor="rgba(99, 102, 241, 0.9)" />
+              <stop offset="100%" stopColor="rgba(99, 102, 241, 0)" />
             </linearGradient>
             <filter id="purpleGlow" x="-20%" y="-20%" width="140%" height="140%">
               <feGaussianBlur stdDeviation="3" result="blur" />
@@ -47,13 +47,13 @@ export default function FridayStepIllustration({ sceneIndex, scene, progress = 0
           {/* GitHub Webhook Stream Line */}
           <path 
             d="M 20 75 C 60 75, 70 75, 95 75" 
-            stroke="#c4b5fd" 
+            stroke="#c7d2fe" 
             strokeWidth="2.5" 
             strokeDasharray="4 4" 
             className="fsi-dash-flow"
           />
-          <circle cx="20" cy="75" r="5" fill="#8b5cf6" />
-          <circle cx="20" cy="75" r="9" stroke="#ddd6fe" strokeWidth="1.5" className="fsi-pulse-ring" />
+          <circle cx="20" cy="75" r="5" fill="#6366f1" />
+          <circle cx="20" cy="75" r="9" stroke="#cfd5fd" strokeWidth="1.5" className="fsi-pulse-ring" />
 
           {/* Main Floating Ticket Card */}
           <g className="fsi-float-card" transform="translate(100, 24)">
@@ -66,7 +66,7 @@ export default function FridayStepIllustration({ sceneIndex, scene, progress = 0
               fill="url(#ticketGrad)" 
               stroke="#cbd5e1" 
               strokeWidth="1.5" 
-              filter="drop-shadow(0 6px 14px rgba(139, 92, 246, 0.12))"
+              filter="drop-shadow(0 6px 14px rgba(99, 102, 241, 0.12))"
             />
             
             {/* Header chip */}
@@ -86,24 +86,24 @@ export default function FridayStepIllustration({ sceneIndex, scene, progress = 0
 
             {/* Extracted Tag Chips */}
             <g className="fsi-tag-chip-1">
-              <rect x="12" y="68" width="38" height="14" rx="4" fill="#ede9fe" stroke="#ddd6fe" strokeWidth="0.8" />
-              <text x="17" y="78" fill="#6d28d9" fontSize="7.5" fontWeight="700" fontFamily="sans-serif">Backend</text>
+              <rect x="12" y="68" width="38" height="14" rx="4" fill="#e0e7ff" stroke="#cfd5fd" strokeWidth="0.8" />
+              <text x="17" y="78" fill="#4338ca" fontSize="7.5" fontWeight="700" fontFamily="sans-serif">Backend</text>
             </g>
 
             <g className="fsi-tag-chip-2">
-              <rect x="54" y="68" width="40" height="14" rx="4" fill="#ede9fe" stroke="#ddd6fe" strokeWidth="0.8" />
-              <text x="59" y="78" fill="#6d28d9" fontSize="7.5" fontWeight="700" fontFamily="sans-serif">Node.js</text>
+              <rect x="54" y="68" width="40" height="14" rx="4" fill="#e0e7ff" stroke="#cfd5fd" strokeWidth="0.8" />
+              <text x="59" y="78" fill="#4338ca" fontSize="7.5" fontWeight="700" fontFamily="sans-serif">Node.js</text>
             </g>
 
             <g className="fsi-tag-chip-3">
-              <rect x="98" y="68" width="40" height="14" rx="4" fill="#ede9fe" stroke="#ddd6fe" strokeWidth="0.8" />
-              <text x="103" y="78" fill="#6d28d9" fontSize="7.5" fontWeight="700" fontFamily="sans-serif">Redis</text>
+              <rect x="98" y="68" width="40" height="14" rx="4" fill="#e0e7ff" stroke="#cfd5fd" strokeWidth="0.8" />
+              <text x="103" y="78" fill="#4338ca" fontSize="7.5" fontWeight="700" fontFamily="sans-serif">Redis</text>
             </g>
 
             {/* Laser Scanning Beam */}
             <g className="fsi-scan-laser">
               <rect x="2" y="0" width="146" height="3" fill="url(#laserBeamGrad)" />
-              <ellipse cx="75" cy="1.5" rx="50" ry="2" fill="#8b5cf6" filter="url(#purpleGlow)" />
+              <ellipse cx="75" cy="1.5" rx="50" ry="2" fill="#6366f1" filter="url(#purpleGlow)" />
             </g>
           </g>
 
@@ -137,8 +137,8 @@ export default function FridayStepIllustration({ sceneIndex, scene, progress = 0
         <svg viewBox="0 0 320 150" className="friday-step-illustration__svg" fill="none">
           <defs>
             <linearGradient id="priyaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#8b5cf6" />
-              <stop offset="100%" stopColor="#c084fc" />
+              <stop offset="0%" stopColor="#6366f1" />
+              <stop offset="100%" stopColor="#818cf8" />
             </linearGradient>
             <linearGradient id="arjunGrad" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stopColor="#ef4444" />
@@ -153,19 +153,19 @@ export default function FridayStepIllustration({ sceneIndex, scene, progress = 0
           {/* Central Repo Hub */}
           <g transform="translate(60, 75)">
             <rect x="-35" y="-30" width="70" height="60" rx="10" fill="#ffffff" stroke="#cbd5e1" strokeWidth="1.5" filter="drop-shadow(0 4px 10px rgba(0,0,0,0.04))" />
-            <circle cx="0" cy="-6" r="14" fill="#f5f3ff" />
-            <path d="M -5 -6 L 0 -11 L 5 -6 M 0 -11 L 0 3" stroke="#8b5cf6" strokeWidth="2" strokeLinecap="round" />
+            <circle cx="0" cy="-6" r="14" fill="#f5f6ff" />
+            <path d="M -5 -6 L 0 -11 L 5 -6 M 0 -11 L 0 3" stroke="#6366f1" strokeWidth="2" strokeLinecap="round" />
             <text x="0" y="18" textAnchor="middle" fill="#64748b" fontSize="8" fontWeight="700" fontFamily="sans-serif">Repo Context</text>
           </g>
 
           {/* Connection Curves with Pulse Dots */}
-          <path d="M 95 60 C 130 40, 160 38, 200 38" stroke="#8b5cf6" strokeWidth="2.5" strokeDasharray="4 4" className="fsi-dash-flow" />
+          <path d="M 95 60 C 130 40, 160 38, 200 38" stroke="#6366f1" strokeWidth="2.5" strokeDasharray="4 4" className="fsi-dash-flow" />
           <path d="M 95 75 C 130 75, 160 75, 200 75" stroke="#fca5a5" strokeWidth="2" strokeDasharray="4 4" />
           <path d="M 95 90 C 130 110, 160 112, 200 112" stroke="#93c5fd" strokeWidth="2" strokeDasharray="4 4" className="fsi-dash-flow" />
 
           {/* Developer 1: Priya / Marcus (Top Match, Headroom OK) */}
           <g transform="translate(225, 38)" className="fsi-node-pulse">
-            <rect x="-20" y="-18" width="95" height="36" rx="8" fill="#ffffff" stroke="#ddd6fe" strokeWidth="1.5" filter="drop-shadow(0 4px 12px rgba(139,92,246,0.1))" />
+            <rect x="-20" y="-18" width="95" height="36" rx="8" fill="#ffffff" stroke="#cfd5fd" strokeWidth="1.5" filter="drop-shadow(0 4px 12px rgba(99, 102, 241,0.1))" />
             <circle cx="-5" cy="0" r="12" fill="url(#priyaGrad)" />
             <text x="-5" y="4" textAnchor="middle" fill="#ffffff" fontSize="10" fontWeight="800" fontFamily="sans-serif">P</text>
             <text x="18" y="-3" fill="#0f172a" fontSize="9.5" fontWeight="800" fontFamily="sans-serif">Priya</text>
@@ -208,7 +208,7 @@ export default function FridayStepIllustration({ sceneIndex, scene, progress = 0
             {/* Bar 1: Skill */}
             <g transform="translate(12, 32)">
               <rect x="0" y="0" width="106" height="7" rx="3.5" fill="#f1f5f9" />
-              <rect x="0" y="0" width="95" height="7" rx="3.5" fill="#8b5cf6" className="fsi-bar-grow-1" />
+              <rect x="0" y="0" width="95" height="7" rx="3.5" fill="#6366f1" className="fsi-bar-grow-1" />
             </g>
 
             {/* Bar 2: Experience */}
@@ -237,16 +237,16 @@ export default function FridayStepIllustration({ sceneIndex, scene, progress = 0
           </g>
 
           {/* Connection Arc */}
-          <path d="M 180 75 C 200 75, 210 75, 225 75" stroke="#c084fc" strokeWidth="2.5" strokeDasharray="3 3" className="fsi-dash-flow" />
+          <path d="M 180 75 C 200 75, 210 75, 225 75" stroke="#818cf8" strokeWidth="2.5" strokeDasharray="3 3" className="fsi-dash-flow" />
 
           {/* Total Score Dial */}
           <g transform="translate(255, 75)" className="fsi-dial-container">
-            <circle cx="0" cy="0" r="38" fill="#faf5ff" stroke="#ddd6fe" strokeWidth="2" />
-            <circle cx="0" cy="0" r="38" stroke="#8b5cf6" strokeWidth="4" strokeDasharray="210 40" className="fsi-spin-dial" />
+            <circle cx="0" cy="0" r="38" fill="#f8f9ff" stroke="#cfd5fd" strokeWidth="2" />
+            <circle cx="0" cy="0" r="38" stroke="#6366f1" strokeWidth="4" strokeDasharray="210 40" className="fsi-spin-dial" />
             <text x="0" y="-4" textAnchor="middle" fill="#0f172a" fontSize="18" fontWeight="900" fontFamily="sans-serif">87</text>
-            <text x="0" y="10" textAnchor="middle" fill="#6d28d9" fontSize="8" fontWeight="800" fontFamily="sans-serif">TOTAL PTS</text>
-            <rect x="-30" y="18" width="60" height="13" rx="4" fill="#ede9fe" />
-            <text x="0" y="27" textAnchor="middle" fill="#581c87" fontSize="7" fontWeight="700" fontFamily="sans-serif">RANK #1 MATCH</text>
+            <text x="0" y="10" textAnchor="middle" fill="#4338ca" fontSize="8" fontWeight="800" fontFamily="sans-serif">TOTAL PTS</text>
+            <rect x="-30" y="18" width="60" height="13" rx="4" fill="#e0e7ff" />
+            <text x="0" y="27" textAnchor="middle" fill="#3730a3" fontSize="7" fontWeight="700" fontFamily="sans-serif">RANK #1 MATCH</text>
           </g>
         </svg>
       </div>
@@ -260,10 +260,10 @@ export default function FridayStepIllustration({ sceneIndex, scene, progress = 0
         <svg viewBox="0 0 320 150" className="friday-step-illustration__svg" fill="none">
           {/* Central Guard Gate Shield */}
           <g transform="translate(160, 75)" className="fsi-shield-pulse">
-            <rect x="-35" y="-35" width="70" height="70" rx="14" fill="#f5f3ff" stroke="#ddd6fe" strokeWidth="2" filter="drop-shadow(0 6px 16px rgba(124,58,237,0.12))" />
-            <path d="M 0 -18 L 15 -10 L 15 8 C 15 18, 0 24, 0 24 C 0 24, -15 18, -15 8 L -15 -10 Z" fill="#8b5cf6" />
+            <rect x="-35" y="-35" width="70" height="70" rx="14" fill="#f5f6ff" stroke="#cfd5fd" strokeWidth="2" filter="drop-shadow(0 6px 16px rgba(79, 70, 229,0.12))" />
+            <path d="M 0 -18 L 15 -10 L 15 8 C 15 18, 0 24, 0 24 C 0 24, -15 18, -15 8 L -15 -10 Z" fill="#6366f1" />
             <path d="M -5 3 L -1 7 L 6 -1" stroke="#ffffff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-            <circle cx="0" cy="0" r="44" stroke="#8b5cf6" strokeWidth="1" strokeDasharray="4 4" opacity="0.4" className="fsi-spin-dial" />
+            <circle cx="0" cy="0" r="44" stroke="#6366f1" strokeWidth="1" strokeDasharray="4 4" opacity="0.4" className="fsi-spin-dial" />
           </g>
 
           {/* Ticket 1 passing to Auto-Assign */}
@@ -311,25 +311,25 @@ export default function FridayStepIllustration({ sceneIndex, scene, progress = 0
 
           {/* In Progress Column */}
           <g transform="translate(175, 20)">
-            <rect x="0" y="0" width="115" height="110" rx="8" fill="#faf5ff" stroke="#ede9fe" strokeWidth="1" />
-            <text x="10" y="16" fill="#7c3aed" fontSize="8" fontWeight="800" fontFamily="sans-serif">In Progress (Assigned)</text>
+            <rect x="0" y="0" width="115" height="110" rx="8" fill="#f8f9ff" stroke="#e0e7ff" strokeWidth="1" />
+            <text x="10" y="16" fill="#4f46e5" fontSize="8" fontWeight="800" fontFamily="sans-serif">In Progress (Assigned)</text>
 
             {/* Landing Card */}
             <g className="fsi-card-landing" transform="translate(10, 26)">
-              <rect x="0" y="0" width="95" height="48" rx="6" fill="#ffffff" stroke="#8b5cf6" strokeWidth="1.5" filter="drop-shadow(0 4px 10px rgba(139,92,246,0.15))" />
+              <rect x="0" y="0" width="95" height="48" rx="6" fill="#ffffff" stroke="#6366f1" strokeWidth="1.5" filter="drop-shadow(0 4px 10px rgba(99, 102, 241,0.15))" />
               <text x="8" y="14" fill="#2563eb" fontSize="7.5" fontWeight="800" fontFamily="sans-serif">HOR-214</text>
               <text x="8" y="26" fill="#1e293b" fontSize="7" fontWeight="700" fontFamily="sans-serif">Add retry sender</text>
               
               {/* Owner Chip */}
-              <rect x="8" y="32" width="46" height="11" rx="3" fill="#ede9fe" />
-              <circle cx="13" cy="37.5" r="3.5" fill="#8b5cf6" />
-              <text x="19" y="40" fill="#581c87" fontSize="6.5" fontWeight="800" fontFamily="sans-serif">Priya · 87</text>
+              <rect x="8" y="32" width="46" height="11" rx="3" fill="#e0e7ff" />
+              <circle cx="13" cy="37.5" r="3.5" fill="#6366f1" />
+              <text x="19" y="40" fill="#3730a3" fontSize="6.5" fontWeight="800" fontFamily="sans-serif">Priya · 87</text>
             </g>
           </g>
 
           {/* Animated Transfer Arc */}
-          <path d="M 90 48 Q 150 10 185 45" stroke="#8b5cf6" strokeWidth="2.5" strokeDasharray="4 4" className="fsi-dash-flow" />
-          <circle cx="150" cy="24" r="5" fill="#8b5cf6" className="fsi-pulse-dot" />
+          <path d="M 90 48 Q 150 10 185 45" stroke="#6366f1" strokeWidth="2.5" strokeDasharray="4 4" className="fsi-dash-flow" />
+          <circle cx="150" cy="24" r="5" fill="#6366f1" className="fsi-pulse-dot" />
         </svg>
       </div>
     );
@@ -352,13 +352,13 @@ export default function FridayStepIllustration({ sceneIndex, scene, progress = 0
 
           {/* Flying Ticket Block */}
           <g className="fsi-flying-ticket">
-            <rect x="0" y="0" width="55" height="24" rx="5" fill="#ffffff" stroke="#8b5cf6" strokeWidth="1.5" filter="drop-shadow(0 4px 10px rgba(139,92,246,0.2))" />
-            <text x="6" y="11" fill="#7c3aed" fontSize="7" fontWeight="800" fontFamily="sans-serif">Shift 2 pts</text>
+            <rect x="0" y="0" width="55" height="24" rx="5" fill="#ffffff" stroke="#6366f1" strokeWidth="1.5" filter="drop-shadow(0 4px 10px rgba(99, 102, 241,0.2))" />
+            <text x="6" y="11" fill="#4f46e5" fontSize="7" fontWeight="800" fontFamily="sans-serif">Shift 2 pts</text>
             <text x="6" y="19" fill="#64748b" fontSize="6" fontFamily="sans-serif">HOR-192</text>
           </g>
 
           {/* Curve Transfer Guide */}
-          <path d="M 90 60 C 130 20, 190 20, 230 60" stroke="#8b5cf6" strokeWidth="2" strokeDasharray="4 4" className="fsi-dash-flow" />
+          <path d="M 90 60 C 130 20, 190 20, 230 60" stroke="#6366f1" strokeWidth="2" strokeDasharray="4 4" className="fsi-dash-flow" />
 
           {/* Developer B: Available -> Optimal */}
           <g transform="translate(260, 60)">
@@ -379,11 +379,11 @@ export default function FridayStepIllustration({ sceneIndex, scene, progress = 0
     <div className="friday-step-illustration friday-step-illustration--ship" aria-hidden="true">
       <svg viewBox="0 0 320 150" className="friday-step-illustration__svg" fill="none">
         {/* Git Branch to Main line */}
-        <path d="M 30 90 L 110 90 Q 140 90 160 60 L 220 60" stroke="#8b5cf6" strokeWidth="3" />
+        <path d="M 30 90 L 110 90 Q 140 90 160 60 L 220 60" stroke="#6366f1" strokeWidth="3" />
         <path d="M 30 60 L 290 60" stroke="#cbd5e1" strokeWidth="3" />
 
         {/* Feature Branch commit */}
-        <circle cx="70" cy="90" r="6" fill="#c084fc" />
+        <circle cx="70" cy="90" r="6" fill="#818cf8" />
         
         {/* PR Merged Node */}
         <g transform="translate(160, 60)" className="fsi-merge-burst">

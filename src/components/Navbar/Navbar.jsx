@@ -27,13 +27,13 @@ export default function Navbar() {
   return (
     <header className={`navbar ${scrolled ? 'navbar--scrolled' : ''}`}>
       <div className="navbar__container">
-        <Link to="/" className="navbar__brand" style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-          <img 
-            src="https://res.cloudinary.com/dwo8ge51h/image/upload/v1785561812/Hora-logo-template_icl86k.png" 
-            alt="Hora Logo" 
-            className="navbar__logo" 
+        <Link to="/" className="navbar__brand">
+          <img
+            src="https://res.cloudinary.com/dwo8ge51h/image/upload/v1785561812/Hora-logo-template_icl86k.png"
+            alt="Hora Logo"
+            className="navbar__logo"
           />
-          <span style={{ fontSize: '22px', fontWeight: '900', color: '#6366f1', letterSpacing: '-0.5px' }}>HORA</span>
+          <span className="navbar__wordmark">Hora</span>
         </Link>
         <button
           type="button"
@@ -54,8 +54,8 @@ export default function Navbar() {
               {label}
             </Link>
           ))}
-          <a href="https://app.hora.team" className="navbar__link navbar__link-external" onClick={() => setOpen(false)}>
-            Get Started <ArrowUpRight size={14} />
+          <a href="https://app.hora.team" className="navbar__cta" onClick={() => setOpen(false)}>
+            Get Started <ArrowUpRight size={15} />
           </a>
         </nav>
       </div>

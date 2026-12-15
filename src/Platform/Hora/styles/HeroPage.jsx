@@ -1,4 +1,5 @@
 import React, { useState, Suspense, lazy } from 'react';
+import SectionDivider from '../../../components/SectionDivider/SectionDivider';
 import { Link, useNavigate } from 'react-router-dom';
 import { LayoutDashboard, BarChart3, MessageSquare, Shield, Activity, ArrowRight, PlayCircle, Terminal, Users, Target, Zap } from 'lucide-react';
 import { motion } from 'framer-motion';
@@ -22,7 +23,7 @@ export default function HoraServicesIntro() {
       title: '01 Plan — Sprint boards, DFD-native',
       description: 'Flow-based boards that map how work actually moves — branch, PR, review, deploy — powered by Friday for explainable ticket routing.',
       icon: LayoutDashboard,
-      gradientStart: '#f43f5e',
+      gradientStart: '#f5a53a',
       gradientEnd: '#f97316',
       shadowColor: 'rgba(249, 115, 22, 0.25)',
       bulletColor: '#f97316'
@@ -46,10 +47,10 @@ export default function HoraServicesIntro() {
       title: '03 Communicate — Chat with slash commands',
       description: 'Mention teammates, resolve threads on tickets, or let Friday post /standup summaries to pull yesterday\'s commits into today\'s sync.',
       icon: MessageSquare,
-      gradientStart: '#8b5cf6',
-      gradientEnd: '#d946ef',
-      shadowColor: 'rgba(139, 92, 246, 0.25)',
-      bulletColor: '#8b5cf6'
+      gradientStart: '#6366f1',
+      gradientEnd: '#06b6d4',
+      shadowColor: 'rgba(99, 102, 241, 0.25)',
+      bulletColor: '#6366f1'
     },
     {
       title: '04 Govern — Multi-tenant by default',
@@ -149,7 +150,7 @@ export default function HoraServicesIntro() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
-              style={{ color: '#8b5cf6', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '16px', fontSize: '14px' }}
+              style={{ marginBottom: '20px' }}
             >
               Now shipping: Hora Matrix v3
             </motion.div>
@@ -159,7 +160,6 @@ export default function HoraServicesIntro() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.1 }}
-              style={{ fontSize: '56px' }}
             >
               Sprint planning that speaks fluent git.
             </motion.h1>
@@ -180,14 +180,14 @@ export default function HoraServicesIntro() {
               transition={{ duration: 0.6, delay: 0.3 }}
               style={{ display: 'flex', gap: '16px', alignItems: 'center', marginBottom: '16px', flexWrap: 'wrap' }}
             >
-              <button 
-                className="btn-purple"
+              <button
+                className="btn-theme btn-theme--primary"
                 onClick={() => window.location.href = 'https://app.hora.team'}
               >
                 Start free — no card <ArrowRight size={20} />
               </button>
-              <button 
-                style={{ background: 'transparent', border: '1px solid #e2e8f0', color: '#475569', padding: '16px 32px', borderRadius: '8px', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer' }}
+              <button
+                className="btn-theme btn-theme--outline"
                 onClick={() => setIsDemoOpen(true)}
               >
                 <PlayCircle size={20} /> Demo
@@ -227,6 +227,10 @@ export default function HoraServicesIntro() {
           </div>
           
           <div className="hero-clean__collage" style={{ width: '100%', height: '500px' }}>
+             <span className="hero-tile hero-tile--green" aria-hidden="true"><MessageSquare size={30} /></span>
+             <span className="hero-tile hero-tile--amber" aria-hidden="true"><BarChart3 size={26} /></span>
+             <span className="hero-tile hero-tile--teal" aria-hidden="true"><Activity size={26} /></span>
+             <span className="hero-orb hero-orb--peach" aria-hidden="true" />
              <HeroGraphic />
           </div>
           
@@ -257,7 +261,7 @@ export default function HoraServicesIntro() {
               "Sprint 24 68% complete"
             ].map((item, index) => (
               <div className="ambient-ticker__item" key={index}>
-                <span style={{ color: item.includes('Sprint 24') ? '#8b5cf6' : undefined }}>{item}</span>
+                <span style={{ color: item.includes('Sprint 24') ? '#6366f1' : undefined }}>{item}</span>
                 <span className="ambient-ticker__point"></span>
               </div>
             ))}
@@ -270,14 +274,7 @@ export default function HoraServicesIntro() {
         
         {/* Top Header */}
         <div style={{ textAlign: 'center', maxWidth: '800px', margin: '0 auto 80px auto' }}>
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '8px 16px', background: '#fef2f2', color: '#ef4444', borderRadius: '100px', fontSize: '14px', fontWeight: 600, marginBottom: '24px', border: '1px solid #fee2e2' }}
-          >
-            <span style={{ fontSize: '18px' }}>⚡</span> What We Offer
-          </motion.div>
+          <SectionDivider icon={<span aria-hidden="true">⚡</span>}>What We Offer</SectionDivider>
           
           <motion.h2 
             initial={{ opacity: 0, y: 20 }}
@@ -313,7 +310,7 @@ export default function HoraServicesIntro() {
              <svg viewBox="0 0 500 700" style={{ width: '100%', maxWidth: '450px', height: 'auto', filter: 'drop-shadow(0 20px 40px rgba(0,0,0,0.05))' }}>
                 <defs>
                   <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#f43f5e" />
+                    <stop offset="0%" stopColor="#f5a53a" />
                     <stop offset="100%" stopColor="#f97316" />
                   </linearGradient>
                   <linearGradient id="g2" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -321,8 +318,8 @@ export default function HoraServicesIntro() {
                     <stop offset="100%" stopColor="#0ea5e9" />
                   </linearGradient>
                   <linearGradient id="g3" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#8b5cf6" />
-                    <stop offset="100%" stopColor="#d946ef" />
+                    <stop offset="0%" stopColor="#6366f1" />
+                    <stop offset="100%" stopColor="#06b6d4" />
                   </linearGradient>
                   <linearGradient id="g4" x1="0%" y1="0%" x2="100%" y2="100%">
                     <stop offset="0%" stopColor="#10b981" />
@@ -341,10 +338,10 @@ export default function HoraServicesIntro() {
                 <path d="M 250 80 L 250 620" stroke="#cbd5e1" strokeWidth="3" strokeDasharray="8 8" />
 
                 {/* Node 1 - Plan */}
-                <path d="M 230 180 L 140 180" stroke="#f43f5e" strokeWidth="3" />
-                <rect x="40" y="130" width="100" height="100" rx="20" fill="white" stroke="#ffe4e6" strokeWidth="2" />
+                <path d="M 230 180 L 140 180" stroke="#f5a53a" strokeWidth="3" />
+                <rect x="40" y="130" width="100" height="100" rx="20" fill="white" stroke="#fff1dc" strokeWidth="2" />
                 <rect x="65" y="155" width="50" height="50" rx="14" fill="url(#g1)" />
-                <circle cx="250" cy="180" r="12" fill="white" stroke="#f43f5e" strokeWidth="4" />
+                <circle cx="250" cy="180" r="12" fill="white" stroke="#f5a53a" strokeWidth="4" />
 
                 {/* Node 2 - Measure */}
                 <path d="M 270 300 L 360 300" stroke="#3b82f6" strokeWidth="3" />
@@ -353,10 +350,10 @@ export default function HoraServicesIntro() {
                 <circle cx="250" cy="300" r="12" fill="white" stroke="#3b82f6" strokeWidth="4" />
 
                 {/* Node 3 - Communicate */}
-                <path d="M 230 420 L 140 420" stroke="#8b5cf6" strokeWidth="3" />
-                <rect x="40" y="370" width="100" height="100" rx="20" fill="white" stroke="#ede9fe" strokeWidth="2" />
+                <path d="M 230 420 L 140 420" stroke="#6366f1" strokeWidth="3" />
+                <rect x="40" y="370" width="100" height="100" rx="20" fill="white" stroke="#e0e7ff" strokeWidth="2" />
                 <rect x="65" y="395" width="50" height="50" rx="14" fill="url(#g3)" />
-                <circle cx="250" cy="420" r="12" fill="white" stroke="#8b5cf6" strokeWidth="4" />
+                <circle cx="250" cy="420" r="12" fill="white" stroke="#6366f1" strokeWidth="4" />
 
                 {/* Node 4 - Govern */}
                 <path d="M 270 540 L 360 540" stroke="#10b981" strokeWidth="3" />
@@ -404,7 +401,7 @@ export default function HoraServicesIntro() {
             <div style={{ width: '100%', maxWidth: '540px', position: 'relative' }}>
               <svg viewBox="0 0 500 400" style={{ width: '100%', height: 'auto', filter: 'drop-shadow(0 20px 40px rgba(0,0,0,0.08))' }}>
                 {/* Background Pattern / Abstract shapes */}
-                <circle cx="250" cy="200" r="160" fill="#f3e8ff" opacity="0.6" />
+                <circle cx="250" cy="200" r="160" fill="#e8ecff" opacity="0.6" />
                 <circle cx="120" cy="100" r="60" fill="#e0e7ff" opacity="0.6" />
                 
                 {/* Main Dashboard Window */}
@@ -427,22 +424,22 @@ export default function HoraServicesIntro() {
                 <path d="M 170 155 L 420 155" fill="none" stroke="#e2e8f0" strokeWidth="1" strokeDasharray="4 4" />
                 
                 {/* Smooth Chart Line */}
-                <path d="M 170 240 Q 220 130 270 180 T 360 140 T 420 160" fill="none" stroke="#8b5cf6" strokeWidth="4" strokeLinecap="round" />
-                <path d="M 170 240 Q 220 130 270 180 T 360 140 T 420 160 L 420 260 L 170 260 Z" fill="#8b5cf6" opacity="0.1" />
+                <path d="M 170 240 Q 220 130 270 180 T 360 140 T 420 160" fill="none" stroke="#6366f1" strokeWidth="4" strokeLinecap="round" />
+                <path d="M 170 240 Q 220 130 270 180 T 360 140 T 420 160 L 420 260 L 170 260 Z" fill="#6366f1" opacity="0.1" />
                 
-                <circle cx="270" cy="180" r="5" fill="#ffffff" stroke="#8b5cf6" strokeWidth="2" />
-                <circle cx="360" cy="140" r="5" fill="#ffffff" stroke="#8b5cf6" strokeWidth="2" />
+                <circle cx="270" cy="180" r="5" fill="#ffffff" stroke="#6366f1" strokeWidth="2" />
+                <circle cx="360" cy="140" r="5" fill="#ffffff" stroke="#6366f1" strokeWidth="2" />
                 
                 {/* Floating Metric Cards within the SVG */}
                 <g transform="translate(170, 275)">
                   <rect x="0" y="0" width="115" height="45" rx="6" fill="#ffffff" stroke="#e2e8f0" strokeWidth="1" filter="drop-shadow(0 4px 6px rgba(0,0,0,0.02))" />
                   <text x="12" y="18" fontSize="10" fill="#64748b" fontFamily="sans-serif" fontWeight="600">Deploy freq</text>
-                  <text x="12" y="34" fontSize="14" fill="#8b5cf6" fontFamily="sans-serif" fontWeight="800">82%</text>
+                  <text x="12" y="34" fontSize="14" fill="#6366f1" fontFamily="sans-serif" fontWeight="800">82%</text>
                 </g>
                 <g transform="translate(305, 275)">
                   <rect x="0" y="0" width="115" height="45" rx="6" fill="#ffffff" stroke="#e2e8f0" strokeWidth="1" filter="drop-shadow(0 4px 6px rgba(0,0,0,0.02))" />
                   <text x="12" y="18" fontSize="10" fill="#64748b" fontFamily="sans-serif" fontWeight="600">Lead time</text>
-                  <text x="12" y="34" fontSize="14" fill="#8b5cf6" fontFamily="sans-serif" fontWeight="800">64%</text>
+                  <text x="12" y="34" fontSize="14" fill="#6366f1" fontFamily="sans-serif" fontWeight="800">64%</text>
                 </g>
               </svg>
             </div>
@@ -455,9 +452,7 @@ export default function HoraServicesIntro() {
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.6 }}
           >
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '6px 14px', background: '#ede9fe', color: '#7c3aed', borderRadius: '100px', fontSize: '13px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '20px' }}>
-              📊 DORA Metrics Engine
-            </div>
+            <SectionDivider align="left" icon={<span aria-hidden="true">📊</span>}>DORA Metrics Engine</SectionDivider>
             <h2 style={{ fontSize: '40px', fontWeight: 800, color: '#1e293b', marginBottom: '24px', lineHeight: 1.1 }}>Your DORA metrics, without the spreadsheet archaeology.</h2>
             
             <p style={{ fontSize: '18px', color: '#475569', lineHeight: 1.6, marginBottom: '28px' }}>
@@ -477,7 +472,7 @@ export default function HoraServicesIntro() {
 
               <div style={{ background: '#ffffff', borderRadius: '14px', padding: '16px 18px', border: '1px solid #e2e8f0', boxShadow: '0 4px 12px rgba(0,0,0,0.03)' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
-                  <span style={{ fontSize: '11px', fontWeight: 700, color: '#8b5cf6', textTransform: 'uppercase', letterSpacing: '0.04em' }}>Lead Time</span>
+                  <span style={{ fontSize: '11px', fontWeight: 700, color: '#6366f1', textTransform: 'uppercase', letterSpacing: '0.04em' }}>Lead Time</span>
                   <span style={{ fontSize: '10px', fontWeight: 700, color: '#10b981', background: '#ecfdf5', padding: '2px 6px', borderRadius: '100px' }}>Elite</span>
                 </div>
                 <div style={{ fontSize: '20px', fontWeight: 800, color: '#1e293b' }}>&lt; 24 hours</div>
@@ -486,7 +481,7 @@ export default function HoraServicesIntro() {
 
               <div style={{ background: '#ffffff', borderRadius: '14px', padding: '16px 18px', border: '1px solid #e2e8f0', boxShadow: '0 4px 12px rgba(0,0,0,0.03)' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
-                  <span style={{ fontSize: '11px', fontWeight: 700, color: '#f43f5e', textTransform: 'uppercase', letterSpacing: '0.04em' }}>Change Failure</span>
+                  <span style={{ fontSize: '11px', fontWeight: 700, color: '#f5a53a', textTransform: 'uppercase', letterSpacing: '0.04em' }}>Change Failure</span>
                   <span style={{ fontSize: '10px', fontWeight: 700, color: '#10b981', background: '#ecfdf5', padding: '2px 6px', borderRadius: '100px' }}>Elite</span>
                 </div>
                 <div style={{ fontSize: '20px', fontWeight: 800, color: '#1e293b' }}>&lt; 5%</div>
@@ -508,13 +503,13 @@ export default function HoraServicesIntro() {
       </section>
 
       {/* CTA Band */}
-      <section className="ambient-bg-illu-container" style={{ padding: '100px 40px', textAlign: 'center', background: '#8b5cf6', color: 'white', position: 'relative', overflow: 'hidden' }}>
+      <section className="ambient-bg-illu-container" style={{ padding: '100px 40px', textAlign: 'center', background: 'linear-gradient(135deg, #6366f1, #4f46e5)', color: 'white', position: 'relative', overflow: 'hidden' }}>
         <img src={launchShipSvg} alt="" className="ambient-bg-illu ambient-bg-illu--bottom-right" aria-hidden="true" style={{ opacity: 0.15, filter: 'brightness(0) invert(1)', width: '320px', bottom: '-30px', right: '5%' }} />
         <div style={{ position: 'relative', zIndex: 1 }}>
           <h2 style={{ fontSize: '40px', fontWeight: 800, marginBottom: '16px' }}>Your next sprint deserves real numbers.</h2>
           <p style={{ fontSize: '18px', opacity: 0.9, marginBottom: '32px' }}>Free for teams under 10. No credit card, no sales call.</p>
           <button 
-            style={{ background: 'white', color: '#8b5cf6', padding: '16px 32px', borderRadius: '8px', fontWeight: 700, fontSize: '16px', border: 'none', cursor: 'pointer' }}
+            className="btn-theme" style={{ background: 'white', color: '#4f46e5', padding: '16px 32px', fontSize: '16px', fontWeight: 700 }}
             onClick={() => window.location.href = 'https://app.hora.team'}
           >
             Start building now

@@ -7,6 +7,7 @@ import FridayPage from './Platform/Hora/styles/FridayPage';
 import TermsAndPolicy from './pages/TermsAndPolicy/TermsAndPolicy';
 import AboutUs from './pages/AboutUs/AboutUs';
 import Careers from './pages/Careers/Careers';
+import NotFound from './pages/NotFound/NotFound';
 
 function App() {
   return (
@@ -20,6 +21,7 @@ function App() {
           <Route path="terms-and-policy" element={<TermsAndPolicy />} />
           <Route path="about" element={<AboutUs />} />
           <Route path="careers" element={<Careers />} />
+          <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
     </BrowserRouter>

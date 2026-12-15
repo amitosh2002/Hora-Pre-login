@@ -1,4 +1,5 @@
 import React, { useState, useEffect, Suspense, lazy } from 'react';
+import SectionDivider from '../../../components/SectionDivider/SectionDivider';
 import { 
   Sparkles, 
   ArrowRight, 
@@ -172,7 +173,7 @@ export default function FridayPage() {
       <section className="friday-page__section friday-page__section--gray">
         <div className="friday-page__section-inner">
           <div className="friday-page__section-header">
-            <span className="friday-page__section-tag">Algorithm Specification</span>
+            <SectionDivider>Algorithm Specification</SectionDivider>
             <h2 className="friday-page__section-title">Deterministic scoring, zero black boxes.</h2>
             <p className="friday-page__section-desc">
               When a ticket arrives, Friday computes an exact capability score from 0 to 100 based on verified code repository signals and sprint availability.
@@ -208,7 +209,7 @@ export default function FridayPage() {
               {factors.map((f, idx) => (
                 <div key={f.name} className="friday-page__factor-item">
                   <div className="friday-page__factor-left">
-                    <div className="friday-page__factor-icon" style={{ background: ['#8b5cf6', '#3b82f6', '#0ea5e9', '#10b981', '#f59e0b', '#6366f1'][idx] }}>
+                    <div className="friday-page__factor-icon" style={{ background: ['#6366f1', '#3b82f6', '#0ea5e9', '#10b981', '#f59e0b', '#4f46e5'][idx] }}>
                       <Sliders size={18} />
                     </div>
                     <div>
@@ -228,7 +229,7 @@ export default function FridayPage() {
       <section className="friday-page__section">
         <div className="friday-page__section-inner">
           <div className="friday-page__section-header">
-            <span className="friday-page__section-tag">Safety Architecture</span>
+            <SectionDivider>Safety Architecture</SectionDivider>
             <h2 className="friday-page__section-title">Five policy gates prevent mistakes before they happen.</h2>
             <p className="friday-page__section-desc">
               Friday doesn’t force-assign every ticket. Tickets flow through a graded risk gate that sorts safe issues forward and halts blockers for human sign-off.
@@ -257,7 +258,7 @@ export default function FridayPage() {
       <section className="friday-page__section friday-page__section--gray">
         <div className="friday-page__section-inner">
           <div className="friday-page__section-header">
-            <span className="friday-page__section-tag">Comparison</span>
+            <SectionDivider>Comparison</SectionDivider>
             <h2 className="friday-page__section-title">Why rule-based scoring beats prompt-based PMs.</h2>
             <p className="friday-page__section-desc">
               Engineering leads don’t need AI that hallucinates commitments. They need an engine that audits verified commits and respects capacity.

@@ -8,7 +8,7 @@ export default function Footer() {
   return (
     <footer className="app-footer">
       <div className="app-footer__container">
-        <div className="app-footer__brand">HORA</div>
+        <div className="app-footer__brand">Hora</div>
         <nav className="app-footer__links">
           <Link to="/about" className="app-footer__link">About Us</Link>
           <Link to="/careers" className="app-footer__link">Careers</Link>

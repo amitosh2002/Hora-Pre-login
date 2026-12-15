@@ -6,13 +6,13 @@
   z-index: 100;
   background: transparent;
   border-bottom: 1px solid transparent;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  transition: all 0.3s ease;
+  transition: background 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease, backdrop-filter 0.3s ease;
 
   &--scrolled {
-    background: colors.$white;
-    border-bottom: 1px solid colors.$slate-200;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    background: rgba(255, 255, 255, 0.86);
+    backdrop-filter: saturate(160%) blur(12px);
+    border-bottom: 1px solid var(--hora-line);
+    box-shadow: 0 8px 24px -16px rgba(17, 24, 39, 0.2);
   }
 }
 
@@ -20,21 +20,30 @@
   max-width: 1280px;
   margin: 0 auto;
   padding: 0 40px;
-  height: 80px;
+  height: 76px;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 32px;
 }
 
 .navbar__brand {
   display: flex;
   align-items: center;
+  gap: 10px;
   text-decoration: none;
 }
 
 .navbar__logo {
   height: 32px;
   width: auto;
+}
+
+.navbar__wordmark {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: colors.$navy;
 }
 
 .navbar__toggle {
@@ -45,31 +54,31 @@
   height: 44px;
   background: transparent;
   border: none;
-  color: colors.$slate-900;
+  color: colors.$navy;
   cursor: pointer;
 }
 
 .navbar__nav {
   display: flex;
   align-items: center;
-  gap: 32px;
+  gap: 36px;
 }
 
 .navbar__link {
   position: relative;
   font-size: 14px;
   font-weight: 500;
-  color: colors.$slate-600;
+  color: colors.$navy;
   text-decoration: none;
   padding: 6px 0;
   transition: color 0.2s ease;
 
   &:hover {
-    color: #7c3aed;
+    color: colors.$brand-dark;
   }
 
   &--active {
-    color: #7c3aed;
+    color: colors.$brand-dark;
     font-weight: 600;
 
     &::after {
@@ -80,34 +89,36 @@
       right: 0;
       height: 2.5px;
       border-radius: 99px;
-      background: #7c3aed;
-      box-shadow: 0 2px 8px rgba(124, 58, 237, 0.4);
+      background: colors.$brand;
     }
   }
 }
 
-.navbar__link-external {
-  display: flex;
+.navbar__cta {
+  display: inline-flex;
   align-items: center;
-  gap: 4px;
-}
+  gap: 6px;
+  padding: 10px 22px;
+  border-radius: 6px;
+  background: colors.$brand;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 8px 18px -8px rgba(99, 102, 241, 0.7);
+  transition: background-color 0.2s ease, transform 0.2s ease;
 
-.navbar-actions {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-
-  .login-link {
-    color: colors.$slate-600;
-    font-weight: 600;
-    
-    &:hover {
-      color: #8b5cf6;
-    }
+  &:hover {
+    background: colors.$brand-dark;
+    transform: translateY(-1px);
   }
 }
 
 @media (max-width: 768px) {
+  .navbar__container {
+    padding: 0 20px;
+  }
+
   .navbar__toggle {
     display: flex;
   }
@@ -119,12 +130,12 @@
     right: 0;
     flex-direction: column;
     align-items: flex-start;
-    padding: 24px 40px;
-    background: colors.$white;
-    border-bottom: 1px solid colors.$slate-200;
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    padding: 24px 20px 28px;
+    background: #fff;
+    border-bottom: 1px solid var(--hora-line);
+    box-shadow: 0 16px 30px -18px rgba(17, 24, 39, 0.25);
     display: none;
-    gap: 24px;
+    gap: 20px;
 
     &--open {
       display: flex;

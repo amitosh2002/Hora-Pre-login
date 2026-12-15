@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import SectionDivider from '../SectionDivider/SectionDivider';
 import {
   FileText, GitBranch, Calculator, ShieldCheck, LayoutDashboard, Scale, Rocket,
   Play, Pause, ChevronLeft, ChevronRight, ArrowUpRight, Sparkles, Lock, Check, ShieldAlert,
@@ -26,7 +27,7 @@ function Avatar({ who, bg, size = 44 }) {
       <rect width="44" height="44" rx="12" fill={bg} />
       <path d="M6 44c1-9 8-13 16-13s15 4 16 13z" fill="#fff" opacity=".92" />
       <circle cx="22" cy="19" r="8" fill="#fde4cf" />
-      <path d={HAIR[who]} fill="#2b2540" />
+      <path d={HAIR[who]} fill="#1e1b4b" />
     </svg>
   );
 }
@@ -39,9 +40,9 @@ function Orb({ size = 88 }) {
       <svg viewBox="0 0 96 96">
         <defs>
           <radialGradient id="fsbOrbGrad" cx="35%" cy="30%" r="75%">
-            <stop offset="0%" stopColor="#e9d5ff" />
-            <stop offset=".55" stopColor="#8b5cf6" />
-            <stop offset="1" stopColor="#5b21b6" />
+            <stop offset="0%" stopColor="#dfe4ff" />
+            <stop offset=".55" stopColor="#6366f1" />
+            <stop offset="1" stopColor="#3730a3" />
           </radialGradient>
         </defs>
         <circle cx="48" cy="48" r="30" fill="url(#fsbOrbGrad)" />
@@ -57,10 +58,10 @@ function Ring({ value, label, size = 92 }) {
   return (
     <div className="fsb-ring" style={{ width: size, height: size }}>
       <svg viewBox="0 0 100 100" aria-hidden="true">
-        <circle cx="50" cy="50" r={r} fill="none" stroke="#ede9fe" strokeWidth="9" />
+        <circle cx="50" cy="50" r={r} fill="none" stroke="#e0e7ff" strokeWidth="9" />
         <circle
           className="fsb-ring__arc"
-          cx="50" cy="50" r={r} fill="none" stroke="#7c3aed" strokeWidth="9" strokeLinecap="round"
+          cx="50" cy="50" r={r} fill="none" stroke="#4f46e5" strokeWidth="9" strokeLinecap="round"
           strokeDasharray={c} strokeDashoffset={c * (1 - value)} transform="rotate(-90 50 50)"
           style={{ '--from': c }}
         />
@@ -98,8 +99,8 @@ function SceneTicket() {
 }
 
 const DEVS = [
-  { id: 'priya', name: 'Priya', bg: '#8b5cf6', skills: ['Node.js', 'Webhooks'], evidence: '6 merged PRs in webhooks/. Built HOR-171, a similar ticket.', load: 0.6, label: '3 of 5 tickets', tone: 'ok' },
-  { id: 'arjun', name: 'Arjun', bg: '#f43f5e', skills: ['React', 'Node.js'], evidence: 'Mostly frontend work this quarter.', load: 1, label: '5 of 5 tickets', tone: 'full' },
+  { id: 'priya', name: 'Priya', bg: '#6366f1', skills: ['Node.js', 'Webhooks'], evidence: '6 merged PRs in webhooks/. Built HOR-171, a similar ticket.', load: 0.6, label: '3 of 5 tickets', tone: 'ok' },
+  { id: 'arjun', name: 'Arjun', bg: '#f5a53a', skills: ['React', 'Node.js'], evidence: 'Mostly frontend work this quarter.', load: 1, label: '5 of 5 tickets', tone: 'full' },
   { id: 'meera', name: 'Meera', bg: '#3b82f6', skills: ['Node.js', 'Redis'], evidence: '2 PRs in queue/ last month.', load: 0.4, label: '2 of 5 tickets', tone: 'ok' },
 ];
 
@@ -154,12 +155,12 @@ function SceneScoring({ p }) {
     <div className="fsb-s3">
       <div className="fsb-score">
         <div className="fsb-score__head">
-          <Avatar who="priya" bg="#8b5cf6" size={48} />
+          <Avatar who="priya" bg="#6366f1" size={48} />
           <div><strong>Priya</strong><span>Candidate for HOR-214</span></div>
           <div className="fsb-score__ring">
             <svg viewBox="0 0 100 100" aria-hidden="true">
-              <circle cx="50" cy="50" r="38" fill="none" stroke="#ede9fe" strokeWidth="9" />
-              <circle cx="50" cy="50" r="38" fill="none" stroke="#7c3aed" strokeWidth="9" strokeLinecap="round"
+              <circle cx="50" cy="50" r="38" fill="none" stroke="#e0e7ff" strokeWidth="9" />
+              <circle cx="50" cy="50" r="38" fill="none" stroke="#4f46e5" strokeWidth="9" strokeLinecap="round"
                 strokeDasharray={c} strokeDashoffset={c * (1 - total / 100)} transform="rotate(-90 50 50)" />
             </svg>
             <b>{Math.round(total)}</b>
@@ -178,7 +179,7 @@ function SceneScoring({ p }) {
       <div className="fsb-others">
         <h5>Everyone else</h5>
         <div className="fsb-other"><Avatar who="meera" bg="#3b82f6" size={34} /><span>Meera</span><b>68</b><small>Suggest only</small></div>
-        <div className="fsb-other fsb-other--off"><Avatar who="arjun" bg="#f43f5e" size={34} /><span>Arjun</span><b>&mdash;</b><small>Not eligible, at capacity</small></div>
+        <div className="fsb-other fsb-other--off"><Avatar who="arjun" bg="#f5a53a" size={34} /><span>Arjun</span><b>&mdash;</b><small>Not eligible, at capacity</small></div>
         <p className="fsb-note">The capacity check runs before skill score, so a perfect match cannot override it.</p>
       </div>
     </div>
@@ -271,10 +272,10 @@ function SceneRebalance({ p }) {
   return (
     <div className="fsb-s6">
       <svg viewBox="0 0 400 190" className="fsb-scale" aria-hidden="true">
-        <path d="M200 62 L182 170 H218 Z" fill="#ede9fe" stroke="#c4b5fd" strokeWidth="2" strokeLinejoin="round" />
-        <line x1={lx} y1={ly} x2={rx} y2={ry} stroke="#7c3aed" strokeWidth="5" strokeLinecap="round" />
-        <circle cx={cx} cy={cy} r="7" fill="#7c3aed" />
-        {[[lx, ly, 'Arjun', '#f43f5e'], [rx, ry, 'Meera', '#3b82f6']].map(([x, y, n, col]) => (
+        <path d="M200 62 L182 170 H218 Z" fill="#e0e7ff" stroke="#c7d2fe" strokeWidth="2" strokeLinejoin="round" />
+        <line x1={lx} y1={ly} x2={rx} y2={ry} stroke="#4f46e5" strokeWidth="5" strokeLinecap="round" />
+        <circle cx={cx} cy={cy} r="7" fill="#4f46e5" />
+        {[[lx, ly, 'Arjun', '#f5a53a'], [rx, ry, 'Meera', '#3b82f6']].map(([x, y, n, col]) => (
           <g key={n}>
             <path d={`M${x} ${y} L${x - 34} ${y + 52} M${x} ${y} L${x + 34} ${y + 52}`} stroke="#94a3b8" strokeWidth="1.5" />
             <ellipse cx={x} cy={y + 56} rx="42" ry="8" fill={col} opacity=".9" />
@@ -282,11 +283,11 @@ function SceneRebalance({ p }) {
           </g>
         ))}
         {cubes.map((t, k) => t > 0 && t < 1 && (
-          <rect key={k} x={lerp(lx, rx, t) - 8} y={lerp(ly, ry, t) + 38 - Math.sin(Math.PI * t) * 46} width="16" height="16" rx="4" fill="#8b5cf6" />
+          <rect key={k} x={lerp(lx, rx, t) - 8} y={lerp(ly, ry, t) + 38 - Math.sin(Math.PI * t) * 46} width="16" height="16" rx="4" fill="#6366f1" />
         ))}
       </svg>
       <div className="fsb-load-grid">
-        {[{ n: 'Arjun', who: 'arjun', bg: '#f43f5e', pts: aPts, pct: aPct }, { n: 'Meera', who: 'meera', bg: '#3b82f6', pts: mPts, pct: mPct }].map((d) => (
+        {[{ n: 'Arjun', who: 'arjun', bg: '#f5a53a', pts: aPts, pct: aPct }, { n: 'Meera', who: 'meera', bg: '#3b82f6', pts: mPts, pct: mPct }].map((d) => (
           <div key={d.n} className="fsb-load">
             <Avatar who={d.who} bg={d.bg} size={38} />
             <div className="fsb-load__body">
@@ -312,10 +313,10 @@ function SceneShip({ p }) {
         <h5>Git</h5>
         <svg viewBox="0 0 160 190" aria-hidden="true">
           <line x1="40" y1="20" x2="40" y2="170" stroke="#cbd5e1" strokeWidth="3" strokeDasharray="5 5" />
-          <path pathLength="1" d="M40 38 C 110 38, 110 120, 40 128" fill="none" stroke="#8b5cf6" strokeWidth="3" strokeDasharray="1" strokeDashoffset={1 - draw} />
+          <path pathLength="1" d="M40 38 C 110 38, 110 120, 40 128" fill="none" stroke="#6366f1" strokeWidth="3" strokeDasharray="1" strokeDashoffset={1 - draw} />
           {[[40, 28, '#3b82f6'], [40, 80, '#3b82f6'], [40, 170, '#ef4444']].map(([x, y, c], i) => <circle key={i} cx={x} cy={y} r="8" fill="#fff" stroke={c} strokeWidth="4" />)}
-          <circle cx="40" cy="128" r="9" fill={merged ? '#8b5cf6' : '#fff'} stroke="#8b5cf6" strokeWidth="4" className={merged ? 'fsb-node-on' : ''} />
-          <text x="58" y="132" fontSize="11" fontWeight="700" fill="#7c3aed">{merged ? 'PR merged' : 'PR open'}</text>
+          <circle cx="40" cy="128" r="9" fill={merged ? '#6366f1' : '#fff'} stroke="#6366f1" strokeWidth="4" className={merged ? 'fsb-node-on' : ''} />
+          <text x="58" y="132" fontSize="11" fontWeight="700" fill="#4f46e5">{merged ? 'PR merged' : 'PR open'}</text>
         </svg>
       </div>
       <div className="fsb-card">
@@ -417,7 +418,7 @@ export default function FridayStoryboard({
     <section className="friday-storyboard" ref={rootRef} aria-label="Friday interactive demo">
       <div className="friday-storyboard__container">
         <header className="friday-storyboard__header">
-          <div className="friday-storyboard__eyebrow"><Sparkles size={14} /><span>{badge}</span></div>
+          <SectionDivider icon={<Sparkles size={14} />}>{badge}</SectionDivider>
           <h2 className="friday-storyboard__title">{heading}</h2>
           <p className="friday-storyboard__subtitle">{subtitle}</p>
           {showArticleLink && <a className="friday-storyboard__full-article-link" href={articleHref}>Read the full breakdown <ArrowUpRight size={15} /></a>}
