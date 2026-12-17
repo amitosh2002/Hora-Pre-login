@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import { PlayCircle, X } from 'lucide-react';
 import FridayVideoDemo from '../../../components/FridayVideoDemo/FridayVideoDemo';
+import FridayPromoDemo from '../../../components/FridayVideoDemo/FridayPromoDemo';
 import './FridayPage.scss';
 
 export default function FridayPage() {
@@ -301,42 +303,64 @@ export default function FridayPage() {
       </div>
 
       {/* Video Popup Modal */}
-      {isVideoModalOpen && (
+      {isVideoModalOpen && createPortal(
         <div
-          className="friday-video-modal-backdrop"
+          style={{
+            position: 'fixed',
+            inset: 0,
+            backgroundColor: 'rgba(15, 17, 23, 0.55)',
+            backdropFilter: 'blur(6px)',
+            display: 'flex',
+            justifyContent: 'center',
+            alignItems: 'center',
+            zIndex: 60,
+            padding: '20px'
+          }}
           onClick={() => setIsVideoModalOpen(false)}
           role="dialog"
           aria-modal="true"
-          aria-label="How Friday AI Works Demo Video"
+          aria-label="How Friday AI Works Demo"
         >
           <div
-            className="friday-video-modal-content"
+            style={{
+              width: '100%',
+              maxWidth: '1040px',
+              position: 'relative',
+              background: '#ffffff',
+              borderRadius: '20px',
+              overflow: 'hidden',
+              border: '1px solid rgba(15, 17, 23, 0.14)',
+              boxShadow: '0 24px 70px rgba(15, 17, 23, 0.22)'
+            }}
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="friday-video-modal-header">
-              <span>How Friday AI Works — Overview</span>
-              <button
-                type="button"
-                className="friday-video-modal-close"
-                onClick={() => setIsVideoModalOpen(false)}
-                aria-label="Close video popup"
-              >
-                <X size={16} />
-              </button>
-            </div>
-            <div className="friday-video-modal-player">
-              <iframe
-                src="https://player.cloudinary.com/embed/?cloud_name=dwo8ge51h&public_id=gemini_generated_video_4280f0dc_qnkard&autoplay=true"
-                width="854"
-                height="480"
-                style={{ width: '100%', height: '100%', border: 'none' }}
-                allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
-                allowFullScreen
-                title="How Friday AI Works Video"
-              />
-            </div>
+            <button
+              type="button"
+              onClick={() => setIsVideoModalOpen(false)}
+              aria-label="Close video popup"
+              style={{
+                position: 'absolute',
+                top: '12px',
+                right: '12px',
+                background: 'rgba(15, 17, 23, 0.08)',
+                border: 'none',
+                color: '#0f1117',
+                width: '30px',
+                height: '30px',
+                borderRadius: '50%',
+                cursor: 'pointer',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                zIndex: 20
+              }}
+            >
+              <X size={15} />
+            </button>
+            <FridayPromoDemo />
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </article>
   );
