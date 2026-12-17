@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import { PlayCircle, X } from 'lucide-react';
+import HoraVideoDemo from '../../../components/HoraVideoDemo/HoraVideoDemo';
 import './styles/HoraServicesIntro.scss';
 
 export default function HoraServicesIntro() {
@@ -412,17 +414,17 @@ export default function HoraServicesIntro() {
       </section>
 
       {/* Demo Video Modal */}
-      {isDemoOpen && (
+      {isDemoOpen && createPortal(
         <div
           style={{
             position: 'fixed',
             inset: 0,
-            backgroundColor: 'rgba(15, 17, 23, 0.75)',
+            backgroundColor: 'rgba(15, 17, 23, 0.55)',
             backdropFilter: 'blur(6px)',
             display: 'flex',
             justifyContent: 'center',
             alignItems: 'center',
-            zIndex: 9999,
+            zIndex: 60,
             padding: '20px'
           }}
           onClick={() => setIsDemoOpen(false)}
@@ -432,13 +434,14 @@ export default function HoraServicesIntro() {
         >
           <div
             style={{
-              background: '#000',
-              borderRadius: '16px',
-              overflow: 'hidden',
               width: '100%',
-              maxWidth: '840px',
+              maxWidth: '1040px',
               position: 'relative',
-              border: '1px solid rgba(255,255,255,0.12)'
+              background: '#ffffff',
+              borderRadius: '20px',
+              overflow: 'hidden',
+              border: '1px solid rgba(15, 17, 23, 0.14)',
+              boxShadow: '0 24px 70px rgba(15, 17, 23, 0.22)'
             }}
             onClick={(e) => e.stopPropagation()}
           >
@@ -450,32 +453,25 @@ export default function HoraServicesIntro() {
                 position: 'absolute',
                 top: '12px',
                 right: '12px',
-                background: 'rgba(255, 255, 255, 0.16)',
+                background: 'rgba(15, 17, 23, 0.08)',
                 border: 'none',
-                color: '#fff',
-                width: '32px',
-                height: '32px',
+                color: '#0f1117',
+                width: '30px',
+                height: '30px',
                 borderRadius: '50%',
                 cursor: 'pointer',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                zIndex: 10
+                zIndex: 20
               }}
             >
-              <X size={16} />
+              <X size={15} />
             </button>
-            <iframe
-              src="https://player.cloudinary.com/embed/?cloud_name=dwo8ge51h&public_id=https_rescloudinarycom_dwo_asszx6"
-              width="640"
-              height="360"
-              style={{ height: 'auto', width: '100%', aspectRatio: '640 / 360', display: 'block', border: 'none' }}
-              allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
-              allowFullScreen
-              title="Hora Demo Video"
-            />
+            <HoraVideoDemo />
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   );
