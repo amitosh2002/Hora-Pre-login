@@ -2,7 +2,9 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { ArrowUpRight, Check, ChevronRight, GitMerge, Pause, Play, Sparkles } from 'lucide-react';
 import './HoraVideoDemo.scss';
 
-const HORA_LOGO = 'https://res.cloudinary.com/dwo8ge51h/image/upload/v1785561812/Hora-logo-template_icl86k.png';
+import horaLogo from '../../assets/PlatIcons/hora_logo.svg';
+
+const HORA_LOGO = horaLogo;
 
 function BoardVisual() {
   const columns = [
