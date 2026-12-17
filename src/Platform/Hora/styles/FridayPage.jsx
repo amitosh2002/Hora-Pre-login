@@ -1,36 +1,107 @@
 import React, { useState, useEffect, Suspense, lazy } from 'react';
-import { 
-  Sparkles, 
-  ArrowRight, 
-  CheckCircle2, 
-  ShieldAlert, 
-  Cpu, 
-  Scale, 
-  FileCode, 
-  GitMerge, 
-  Workflow, 
-  Lock, 
-  Sliders, 
-  Check, 
-  X, 
-  Activity,
-  Layers,
-  ArrowUpRight,
-  PlayCircle
-} from 'lucide-react';
-import { motion } from 'framer-motion';
-import './FridayPage.scss';
+import { Link } from 'react-router-dom';
+import { PlayCircle, X } from 'lucide-react';
 import { FRIDAY_TECHNICAL_SCENES } from '../../../components/FridayStoryboard/fridayScenes';
-import workChatSvg from '../../../assets/illustrations/undraw_work-chat_kw8x.svg';
-import workingTogetherSvg from '../../../assets/illustrations/undraw_working-together_r43a.svg';
-import dataAnalyticsSvg from '../../../assets/illustrations/undraw_data_analytics.svg';
-import codeReviewSvg from '../../../assets/illustrations/undraw_code_review.svg';
-import launchShipSvg from '../../../assets/illustrations/undraw_launch_ship.svg';
+import './FridayPage.scss';
 
 const FridayStoryboard = lazy(() => import('../../../components/FridayStoryboard'));
 
 export default function FridayPage() {
   const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
+  const [selectedTicket, setSelectedTicket] = useState('a');
+  const [stepStage, setStepStage] = useState(0);
+  const [assignedMap, setAssignedMap] = useState({});
+
+  const fridayDemoTickets = {
+    a: {
+      id: 'HRA-221',
+      t: 'Fix pagination in audit log',
+      c: [
+        ['K', '#6ee7b7', 'Kashika', 'Last 6 changes to audit-log/', '92%'],
+        ['V', '#fcd34d', 'Vikyath', 'Reviewed 4 related PRs', '74%'],
+        ['M', '#a5b4fc', 'Meera', 'Lightest sprint load', '51%']
+      ]
+    },
+    b: {
+      id: 'HRA-222',
+      t: 'Webhook retries drop events',
+      c: [
+        ['V', '#fcd34d', 'Vikyath', 'Wrote the webhook receiver', '95%'],
+        ['K', '#6ee7b7', 'Kashika', 'Reviewed the retry logic', '68%'],
+        ['M', '#a5b4fc', 'Meera', 'Recent queue work', '47%']
+      ]
+    },
+    c: {
+      id: 'HRA-223',
+      t: 'Cycle time chart by repository',
+      c: [
+        ['M', '#a5b4fc', 'Meera', 'Built the metrics dashboard', '90%'],
+        ['K', '#6ee7b7', 'Kashika', 'Changed the chart components', '72%'],
+        ['V', '#fcd34d', 'Vikyath', 'Light sprint load', '49%']
+      ]
+    }
+  };
+
+  const demoSteps = [
+    'Reading the ticket and linked files',
+    'Matching files to recent authors and reviewers',
+    'Checking each person’s sprint load'
+  ];
+
+  const factors = [
+    { name: 'Skill Match', role: 'Primary Signal', desc: 'Parsed from repo manifests (Node, Redis, Docker) and commit language distributions.' },
+    { name: 'Project Experience', role: 'Core Signal', desc: 'Historical PR merges, module touches, and directory-level code contributions.' },
+    { name: 'Similar Work', role: 'Contextual Signal', desc: 'Semantic and structural similarity to previously resolved issues in Jira/Hora.' },
+    { name: 'Sprint Capacity', role: 'Headroom Gate', desc: 'Active story points and ticket counts evaluated against the team headroom ceiling.' },
+    { name: 'Availability', role: 'Live Telemetry', desc: 'Working hours, calendar schedule, and scheduled sprint leave.' },
+    { name: 'Dependencies', role: 'Graph Analysis', desc: 'Co-location of dependent tickets and PR review bottlenecks in the current sprint.' }
+  ];
+
+  const policyGates = [
+    { title: 'Auto-Assign', threshold: 'Score ≥85 · Conf ≥75%', desc: 'High-certainty match with verified code experience and clear headroom. Dispatches immediately.' },
+    { title: 'Recommend', threshold: 'Score ≥70 · Conf ≥60%', desc: 'Strong match. Posts an actionable recommendation card to the backlog for one-click approval.' },
+    { title: 'Suggest Only', threshold: 'Score 55–69', desc: 'Moderate match with limited recent history. Suggests ownership without automatic triage.' },
+    { title: 'Review Required', threshold: 'Blocked / Ambiguous', desc: 'Upstream ticket dependency not closed, or task description has missing acceptance criteria.' },
+    { title: 'Do Not Assign', threshold: 'Overloaded / No Match', desc: 'Engineer is at capacity cap (5/5 tickets) or has zero relevant stack history. Hard block.' }
+  ];
+
+  const faqs = [
+    {
+      q: 'How does Friday decide who should own a ticket?',
+      a: 'Friday evaluates six deterministic engineering signals—skill match, project experience, similar work, sprint capacity, availability, and dependencies—using real repository activity.'
+    },
+    {
+      q: 'Does Friday ever auto-assign without limits?',
+      a: 'No. Strict headroom constraints reject candidates whose active sprint points or ticket count exceeds org capacity limits, regardless of skill score.'
+    },
+    {
+      q: 'What happens when a ticket is blocked or ambiguous?',
+      a: 'It routes to the Review Required gate so leads can resolve upstream dependencies or clarify acceptance criteria before assignment.'
+    },
+    {
+      q: 'Can we approve suggestions with one click?',
+      a: 'Yes. Friday ranks the top candidates with clear reasons from recent commits and PRs so you can assign with a single click.'
+    }
+  ];
+
+  useEffect(() => {
+    const fast = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (fast) {
+      setStepStage(4);
+      return;
+    }
+    setStepStage(0);
+    const t1 = setTimeout(() => setStepStage(1), 250);
+    const t2 = setTimeout(() => setStepStage(2), 900);
+    const t3 = setTimeout(() => setStepStage(3), 1550);
+    const t4 = setTimeout(() => setStepStage(4), 2150);
+    return () => {
+      clearTimeout(t1);
+      clearTimeout(t2);
+      clearTimeout(t3);
+      clearTimeout(t4);
+    };
+  }, [selectedTicket]);
 
   useEffect(() => {
     const handleKeyDown = (e) => {
@@ -45,120 +116,120 @@ export default function FridayPage() {
       document.body.style.overflow = 'unset';
     };
   }, [isVideoModalOpen]);
-  const factors = [
-    { name: 'Skill Match', weight: 'Primary Signal', desc: 'Parsed from repo manifests (Node, Redis, Docker) and commit language distributions.' },
-    { name: 'Project Experience', weight: 'Core Signal', desc: 'Historical PR merges, module touches, and directory-level code contributions.' },
-    { name: 'Similar Work', weight: 'Contextual Signal', desc: 'Semantic and structural similarity to previously resolved issues in Jira/Hora.' },
-    { name: 'Sprint Capacity', weight: 'Headroom Gate', desc: 'Active story points and ticket counts evaluated against the team headroom ceiling.' },
-    { name: 'Availability', weight: 'Live Telemetry', desc: 'Working hours, calendar schedule, and scheduled sprint leave.' },
-    { name: 'Dependencies', weight: 'Graph Analysis', desc: 'Co-location of dependent tickets and PR review bottlenecks in the current sprint.' }
-  ];
-
-  const policyGates = [
-    { title: 'Auto-Assign', threshold: 'Score ≥85 · Conf ≥75%', color: 'green', desc: 'High-certainty match with verified code experience and clear headroom. Dispatches immediately.' },
-    { title: 'Recommend', threshold: 'Score ≥70 · Conf ≥60%', color: 'blue', desc: 'Strong match. Posts an actionable recommendation card to the backlog for one-click approval.' },
-    { title: 'Suggest Only', threshold: 'Score 55–69', color: 'slate', desc: 'Moderate match with limited recent history. Suggests ownership without automatic triage.' },
-    { title: 'Review Required', threshold: 'Blocked / Ambiguous', color: 'amber', desc: 'Upstream ticket dependency not closed, or task description has missing acceptance criteria.' },
-    { title: 'Do Not Assign', threshold: 'Overloaded / No Match', color: 'red', desc: 'Engineer is at capacity cap (5/5 tickets) or has zero relevant stack history. Hard block.' }
-  ];
-
-  const comparisonRows = [
-    { feature: 'Assignment Model', traditional: 'Opaque LLM prompt with hallucination risk', friday: 'Deterministic 6-factor mathematical equation' },
-    { feature: 'Overload Protection', traditional: 'None (assigns based on vibes)', friday: 'Hard constraint ceiling (Zero-overload rule)' },
-    { feature: 'Context Grounding', traditional: 'Ticket title only', friday: 'Repo manifests, commit history, directory touches' },
-    { feature: 'Dependency Awareness', traditional: 'Ignored until standup', friday: 'Automated policy gate halts blocked tickets' },
-    { feature: 'Auditability', traditional: 'No explanation or made-up rationale', friday: 'Every score breakdown & factor calculation shown' },
-    { feature: 'Role of Generative AI', traditional: 'Decides the assignment', friday: 'Writes natural language summaries on verified data' }
-  ];
 
   return (
-    <div className="page-container friday-page">
-      
-      {/* Hero Section */}
-      <section className="friday-page__hero">
-        <div className="friday-page__hero-bg-illu friday-page__hero-bg-illu--left" aria-hidden="true">
-          <img src={workChatSvg} alt="" />
+    <article className="wrap fp">
+      <Link className="back" to="/">&larr; Back to Hora</Link>
+
+      <div className="hd">
+        <p className="eye">Friday AI</p>
+        <h1>Every ticket, routed to the right person.</h1>
+        <p className="lead">
+          Friday reads each new ticket, maps it to your code, and suggests who should own it. Pick a ticket to see it work.
+        </p>
+        <div className="cta" style={{ marginTop: '24px' }}>
+          <a className="btn w" href="https://app.hora.team">Get started</a>
+          <button
+            type="button"
+            className="btn"
+            onClick={() => setIsVideoModalOpen(true)}
+          >
+            <PlayCircle size={16} /> Watch Friday in Action
+          </button>
         </div>
-        <div className="friday-page__hero-bg-illu friday-page__hero-bg-illu--right" aria-hidden="true">
-          <img src={workingTogetherSvg} alt="" />
+      </div>
+
+      {/* Interactive HTML Friday Routing Demo */}
+      <div className="fd">
+        <div className="inb">
+          <h4>NEW TICKETS</h4>
+          {Object.entries(fridayDemoTickets).map(([k, item]) => {
+            const isAssigned = !!assignedMap[k];
+            const topCand = item.c[0];
+            return (
+              <button
+                key={k}
+                type="button"
+                className="ti"
+                aria-pressed={selectedTicket === k}
+                onClick={() => setSelectedTicket(k)}
+              >
+                <span className="id">{item.id}</span>
+                <span className="tt">{item.t}</span>
+                <span className="m">
+                  <span className={`chip ${isAssigned ? 'ok' : ''}`}>
+                    {isAssigned ? 'assigned' : 'unassigned'}
+                  </span>
+                  {isAssigned && (
+                    <span className="av" style={{ background: topCand[1], margin: 0 }}>
+                      {topCand[0]}
+                    </span>
+                  )}
+                </span>
+              </button>
+            );
+          })}
         </div>
-        <div className="friday-page__hero-inner">
-          <motion.div 
-            className="friday-page__eyebrow"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-          >
-            <Sparkles size={14} />
-            <span>Deterministic Engineering PM Engine</span>
-          </motion.div>
 
-          <motion.h1 
-            className="friday-page__hero-title"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-          >
-            The engineering PM that actually explains itself.
-          </motion.h1>
-
-          <motion.p 
-            className="friday-page__hero-subtitle"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-          >
-            Friday combines a deterministic 6-factor assignment engine with AI-written summaries. No hallucinated tickets, no force-assigning overloaded devs, and zero black-box guesses.
-          </motion.p>
-
-          <motion.div 
-            className="friday-page__hero-actions"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-          >
-            <a href="https://app.hora.team" className="friday-page__btn-primary">
-              Start Free with Friday <ArrowRight size={18} />
-            </a>
-            <button 
-              type="button"
-              className="friday-page__btn-video"
-              onClick={() => setIsVideoModalOpen(true)}
-            >
-              <PlayCircle size={20} className="play-icon" />
-              <span>Watch Friday in Action</span>
-            </button>
-            <a href="#interactive-storyboard" className="friday-page__btn-secondary">
-              Interactive Storyboard ↓
-            </a>
-          </motion.div>
-
-          {/* Stats Ribbon */}
-          <div className="friday-page__stats-ribbon">
-            <div className="friday-page__stat-card">
-              <div className="friday-page__stat-value friday-page__stat-value--purple">6 Factors</div>
-              <div className="friday-page__stat-label">Transparent deterministic capability math</div>
-            </div>
-            <div className="friday-page__stat-card">
-              <div className="friday-page__stat-value friday-page__stat-value--blue">5 Gates</div>
-              <div className="friday-page__stat-label">Safety triage policies from auto-assign to review</div>
-            </div>
-            <div className="friday-page__stat-card">
-              <div className="friday-page__stat-value friday-page__stat-value--green">100%</div>
-              <div className="friday-page__stat-label">Auditable scoring logic on every recommendation</div>
-            </div>
-            <div className="friday-page__stat-card">
-              <div className="friday-page__stat-value friday-page__stat-value--amber">Zero</div>
-              <div className="friday-page__stat-label">Overloaded assignments past sprint headroom</div>
-            </div>
-          </div>
+        <div className="pn" aria-live="polite">
+          <h4>FRIDAY</h4>
+          {(() => {
+            const d = fridayDemoTickets[selectedTicket];
+            const isAssigned = !!assignedMap[selectedTicket];
+            return (
+              <>
+                <div className="mono" style={{ fontSize: '0.74rem', color: 'var(--dim)' }}>{d.id}</div>
+                <p style={{ margin: '2px 0 14px', fontWeight: 600 }}>{d.t}</p>
+                <div>
+                  {demoSteps.map((s, idx) => {
+                    const isOn = stepStage >= idx + 1;
+                    const isDone = stepStage >= idx + 2 || (idx === 2 && stepStage >= 4);
+                    return (
+                      <div key={s} className={`stp ${isOn ? 'on' : ''} ${isDone ? 'dn' : ''}`}>
+                        <i>{isDone ? '✓' : ''}</i>
+                        {s}
+                      </div>
+                    );
+                  })}
+                </div>
+                {stepStage >= 4 && (
+                  <div style={{ marginTop: '14px' }}>
+                    {d.c.map((c, i) => (
+                      <div key={c[2]} className={`cand ${i === 0 ? 'top' : ''}`}>
+                        <span className="av" style={{ background: c[1] }}>{c[0]}</span>
+                        <div>
+                          <b>{c[2]}</b>
+                          <span className="w">{c[3]}</span>
+                        </div>
+                        <em>{c[4]} match</em>
+                      </div>
+                    ))}
+                    {isAssigned ? (
+                      <span className="chip ok" style={{ marginTop: '14px', fontSize: '0.8rem' }}>
+                        Assigned to {d.c[0][2]}
+                      </span>
+                    ) : (
+                      <button
+                        type="button"
+                        className="btn w"
+                        style={{ marginTop: '14px' }}
+                        onClick={() => setAssignedMap((prev) => ({ ...prev, [selectedTicket]: true }))}
+                      >
+                        Assign to {d.c[0][2]}
+                      </button>
+                    )}
+                  </div>
+                )}
+              </>
+            );
+          })()}
         </div>
-      </section>
+      </div>
 
-      {/* Interactive Storyboard Showcase (Deep-Dive 7-Step Pipeline Simulation) */}
-      <section id="interactive-storyboard" style={{ padding: '40px 0', background: '#ffffff' }}>
-        <Suspense fallback={<div style={{ minHeight: '400px', background: '#ffffff' }} />}>
-          <FridayStoryboard 
+      {/* 7-Step Interactive Storyboard */}
+      <section className="fp-sec" style={{ paddingTop: '48px' }}>
+        <Suspense fallback={<div style={{ minHeight: '400px', background: 'var(--bg)' }} />}>
+          <FridayStoryboard
             scenes={FRIDAY_TECHNICAL_SCENES}
             heading="The Deterministic Engine in Action"
             subtitle="Follow ticket HOR-214 through Friday's complete seven-step evaluation pipeline, from manifest inspection to automated standup reporting."
@@ -168,172 +239,100 @@ export default function FridayPage() {
         </Suspense>
       </section>
 
-      {/* Deep Dive Section 1: The 6-Factor Algorithm */}
-      <section className="friday-page__section friday-page__section--gray">
-        <div className="friday-page__section-inner">
-          <div className="friday-page__section-header">
-            <span className="friday-page__section-tag">Algorithm Specification</span>
-            <h2 className="friday-page__section-title">Deterministic scoring, zero black boxes.</h2>
-            <p className="friday-page__section-desc">
-              When a ticket arrives, Friday computes an exact capability score from 0 to 100 based on verified code repository signals and sprint availability.
-            </p>
-          </div>
+      {/* 3-Step Strip */}
+      <div className="steps" style={{ marginTop: '44px' }}>
+        <div className="step">
+          <div className="n">01</div>
+          <h3>Reads the ticket</h3>
+          <p>Friday looks at the ticket and the files it is likely to touch.</p>
+        </div>
+        <div className="step">
+          <div className="n">02</div>
+          <h3>Maps it to your code</h3>
+          <p>It finds who recently changed and reviewed that part of the code.</p>
+        </div>
+        <div className="step">
+          <div className="n">03</div>
+          <h3>Suggests an owner</h3>
+          <p>You get a ranked suggestion with reasons, and you assign with one click.</p>
+        </div>
+      </div>
 
-          <div className="friday-page__algorithm-grid">
-            <div className="friday-page__formula-box">
-              <div className="friday-page__illu-card">
-                <img src={dataAnalyticsSvg} alt="6-Factor Algorithm Scoring" />
+      {/* Six Signals */}
+      <section className="fp-sec">
+        <p className="eye">Signals</p>
+        <h2>Six deterministic engineering signals.</h2>
+        <p className="sec-p">Every score is computed in memory from verified repository signals and sprint headroom.</p>
+        <div className="fp-grid">
+          {factors.map((f) => (
+            <div key={f.name} className="bc">
+              <div className="fp-card-top">
+                <h3>{f.name}</h3>
+                <span className="chip pr">{f.role}</span>
               </div>
-              <h3 style={{ fontSize: '20px', fontWeight: 800, color: '#0f172a', margin: '0 0 12px 0' }}>
-                Multi-Signal Evaluation Engine
-              </h3>
-              <p style={{ fontSize: '14px', color: '#64748b', lineHeight: 1.6, margin: 0 }}>
-                Every score is computed dynamically across six normalized engineering signals. The calculation runs entirely in memory with deterministic precision, eliminating non-deterministic prompt variations:
-              </p>
-
-              <div className="friday-page__formula-code">
-                Score(dev, ticket) = &Sigma; (w<sub>i</sub> &times; Signal<sub>i</sub>) &nbsp;&bull;&nbsp; [0–100]<br />
-                <span style={{ color: '#94a3b8', fontSize: '12px' }}>
-                  &nbsp;&nbsp;&bull; Dynamically weighted across repo signals &amp; sprint state<br />
-                  &nbsp;&nbsp;&bull; Constrained by: ActivePoints &le; TeamHeadroomCeiling
-                </span>
-              </div>
-
-              <div style={{ fontSize: '12px', color: '#64748b', fontStyle: 'italic' }}>
-                * Strict headroom constraints protect team balance by rejecting candidates whose active load exceeds org capacity limits, regardless of skill score.
-              </div>
+              <p>{f.desc}</p>
             </div>
+          ))}
+        </div>
+      </section>
 
-            <div className="friday-page__factors-table">
-              {factors.map((f, idx) => (
-                <div key={f.name} className="friday-page__factor-item">
-                  <div className="friday-page__factor-left">
-                    <div className="friday-page__factor-icon" style={{ background: ['#8b5cf6', '#3b82f6', '#0ea5e9', '#10b981', '#f59e0b', '#6366f1'][idx] }}>
-                      <Sliders size={18} />
-                    </div>
-                    <div>
-                      <div className="friday-page__factor-name">{f.name}</div>
-                      <div className="friday-page__factor-sub">{f.desc}</div>
-                    </div>
-                  </div>
-                  <div className="friday-page__factor-weight">{f.weight}</div>
-                </div>
-              ))}
+      {/* Policy Gates */}
+      <section className="fp-sec">
+        <p className="eye">Safety architecture</p>
+        <h2>Five policy gates.</h2>
+        <p className="sec-p">Tickets flow through graded risk gates that sort safe issues forward and halt blockers for human sign-off.</p>
+        <div className="fp-gates">
+          {policyGates.map((g) => (
+            <div key={g.title} className="bc">
+              <h3>{g.title}</h3>
+              <span className="chip" style={{ marginBottom: '10px', alignSelf: 'flex-start' }}>{g.threshold}</span>
+              <p>{g.desc}</p>
             </div>
-          </div>
+          ))}
         </div>
       </section>
 
-      {/* Deep Dive Section 2: 5 Policy Gate Tiers */}
-      <section className="friday-page__section">
-        <div className="friday-page__section-inner">
-          <div className="friday-page__section-header">
-            <span className="friday-page__section-tag">Safety Architecture</span>
-            <h2 className="friday-page__section-title">Five policy gates prevent mistakes before they happen.</h2>
-            <p className="friday-page__section-desc">
-              Friday doesn’t force-assign every ticket. Tickets flow through a graded risk gate that sorts safe issues forward and halts blockers for human sign-off.
-            </p>
-          </div>
-
-          <div className="friday-page__section-illu-strip">
-            <img src={codeReviewSvg} alt="Code Review and Policy Inspection" />
-          </div>
-
-          <div className="friday-page__gates-grid">
-            {policyGates.map((gate) => (
-              <div key={gate.title} className={`friday-page__gate-card friday-page__gate-card--${gate.color}`}>
-                <h3 className="friday-page__gate-title">{gate.title}</h3>
-                <span className={`friday-page__gate-threshold friday-page__gate-threshold--${gate.color}`}>
-                  {gate.threshold}
-                </span>
-                <p className="friday-page__gate-desc">{gate.desc}</p>
-              </div>
-            ))}
-          </div>
+      {/* FAQ */}
+      <section className="fp-sec faqw">
+        <p className="eye">FAQ</p>
+        <h2>Questions about Friday.</h2>
+        <div style={{ marginTop: '28px' }}>
+          {faqs.map((item) => (
+            <details key={item.q}>
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
         </div>
       </section>
 
-      {/* Deep Dive Section 3: Comparison Table */}
-      <section className="friday-page__section friday-page__section--gray">
-        <div className="friday-page__section-inner">
-          <div className="friday-page__section-header">
-            <span className="friday-page__section-tag">Comparison</span>
-            <h2 className="friday-page__section-title">Why rule-based scoring beats prompt-based PMs.</h2>
-            <p className="friday-page__section-desc">
-              Engineering leads don’t need AI that hallucinates commitments. They need an engine that audits verified commits and respects capacity.
-            </p>
-          </div>
-
-          <div style={{ overflowX: 'auto' }}>
-            <table className="friday-page__comparison-table">
-              <thead>
-                <tr>
-                  <th>Capability</th>
-                  <th>Traditional Generative AI PMs</th>
-                  <th>Friday PM Engine</th>
-                </tr>
-              </thead>
-              <tbody>
-                {comparisonRows.map((row) => (
-                  <tr key={row.feature}>
-                    <td>{row.feature}</td>
-                    <td>{row.traditional}</td>
-                    <td>{row.friday}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Band */}
-      <section className="friday-page__cta">
-        <div className="friday-page__cta-inner">
-          <div className="friday-page__cta-content">
-            <h2 className="friday-page__cta-title">Your next sprint deserves a PM that explains itself.</h2>
-            <p className="friday-page__cta-subtitle">
-              Connect your GitHub org in under two minutes. Free for teams under 10. No credit card required.
-            </p>
-            <a href="https://app.hora.team" className="friday-page__cta-btn">
-              Get Started Free <ArrowRight size={18} />
-            </a>
-          </div>
-          <div className="friday-page__cta-illu" aria-hidden="true">
-            <img src={launchShipSvg} alt="Ship to Production" />
-          </div>
-        </div>
-      </section>
+      <div className="cta" style={{ marginTop: '24px' }}>
+        <a className="btn w" href="https://app.hora.team">Get started</a>
+        <Link className="btn" to="/#dora">See DORA metrics</Link>
+      </div>
 
       {/* Video Popup Modal */}
       {isVideoModalOpen && (
-        <div 
+        <div
           className="friday-video-modal-backdrop"
           onClick={() => setIsVideoModalOpen(false)}
           role="dialog"
           aria-modal="true"
           aria-label="How Friday AI Works Demo Video"
         >
-          <motion.div 
+          <div
             className="friday-video-modal-content"
-            initial={{ opacity: 0, scale: 0.95, y: 20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 20 }}
-            transition={{ duration: 0.2 }}
             onClick={(e) => e.stopPropagation()}
           >
             <div className="friday-video-modal-header">
-              <div className="friday-video-modal-title">
-                <Sparkles size={16} />
-                <span>How Friday AI Works — Overview</span>
-              </div>
-              <button 
+              <span>How Friday AI Works — Overview</span>
+              <button
                 type="button"
                 className="friday-video-modal-close"
                 onClick={() => setIsVideoModalOpen(false)}
                 aria-label="Close video popup"
               >
-                <X size={18} />
+                <X size={16} />
               </button>
             </div>
             <div className="friday-video-modal-player">
@@ -347,10 +346,9 @@ export default function FridayPage() {
                 title="How Friday AI Works Video"
               />
             </div>
-          </motion.div>
+          </div>
         </div>
       )}
-
-    </div>
+    </article>
   );
 }

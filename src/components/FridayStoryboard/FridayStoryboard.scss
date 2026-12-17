@@ -836,3 +836,87 @@
     width: 100%;
   }
 }
+
+// Revampv2 Theme Overrides
+.friday-storyboard {
+  background-color: var(--bg, #fbfbfc);
+  padding: 24px 0 32px;
+  font-family: var(--sans, 'Inter', sans-serif);
+  color: var(--ink, #0f1117);
+
+  &__eyebrow {
+    background: rgba(99, 102, 241, 0.12);
+    color: var(--brand2, #4f46e5);
+    border-color: rgba(99, 102, 241, 0.25);
+    font-family: var(--mono, 'JetBrains Mono', monospace);
+    font-size: 0.76rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  &__title {
+    color: var(--ink, #0f1117);
+    font-size: clamp(1.7rem, 3.6vw, 2.4rem);
+    letter-spacing: -0.03em;
+  }
+
+  &__subtitle {
+    color: var(--mute, #5a6072);
+    font-size: 1rem;
+  }
+
+  &__unified-frame {
+    background: linear-gradient(145deg, #0f1117 0%, #16192b 48%, #1e1b4b 100%);
+    border: 1px solid rgba(99, 102, 241, 0.28);
+    box-shadow: 0 40px 100px -30px rgba(15, 17, 23, 0.45);
+    color: #f8fafc;
+  }
+
+  &__browser-header {
+    background: rgba(15, 17, 23, 0.55);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    color: rgba(248, 250, 252, 0.85);
+  }
+
+  &__url-bar {
+    background: rgba(255, 255, 255, 0.07);
+    border-color: rgba(255, 255, 255, 0.12);
+    color: rgba(248, 250, 252, 0.78);
+  }
+
+  &__tabs-nav {
+    background: rgba(15, 17, 23, 0.45);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  &__tab-btn {
+    color: rgba(248, 250, 252, 0.6);
+
+    &:hover {
+      color: #ffffff;
+    }
+
+    &.is-active {
+      color: #ffffff;
+      background: rgba(99, 102, 241, 0.2);
+      border-color: rgba(99, 102, 241, 0.45);
+    }
+  }
+
+  &__context-banner {
+    background: transparent;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  &__context-title {
+    color: #ffffff;
+  }
+
+  &__context-desc {
+    color: rgba(248, 250, 252, 0.72);
+  }
+
+  &__stage-canvas {
+    background: transparent;
+  }
+}
