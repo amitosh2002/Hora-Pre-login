@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
+import horaLogo from '../../assets/PlatIcons/hora_logo.svg';
 import './Navbar.scss';
 
 export default function Navbar() {
@@ -53,9 +54,9 @@ export default function Navbar() {
       <nav aria-label="Main" className="revamp-nav">
         <Link className="logo" to="/" onClick={() => setOpen(false)}>
           <img
-            src="https://res.cloudinary.com/dwo8ge51h/image/upload/v1785561812/Hora-logo-template_icl86k.png"
+            src={horaLogo}
             alt="Hora Logo"
-            style={{ width: '24px', height: '24px', borderRadius: '6px', objectFit: 'contain', display: 'block' }}
+            style={{ width: '16px', height: '16px', borderRadius: '4px', objectFit: 'contain', display: 'block' }}
           />
           Hora
         </Link>

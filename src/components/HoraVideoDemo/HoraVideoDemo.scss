@@ -50,10 +50,10 @@
   letter-spacing: -0.8px;
 
   img {
-    width: 24px;
-    height: 24px;
-    border-radius: 7px;
-    object-fit: cover;
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    object-fit: contain;
   }
 }
 
@@ -563,9 +563,9 @@
 }
 
 .hv-outro-logo img {
-  width: 58px;
-  height: 58px;
-  border-radius: 16px;
+  width: 72px;
+  height: 72px;
+  border-radius: 18px;
   box-shadow: 0 12px 40px rgba(99, 102, 241, 0.35);
 }
 
