@@ -1,17 +1,35 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ChevronRight, FileText, Shield, ArrowLeft, Lock, GitMerge, Github, ExternalLink, Activity } from 'lucide-react';
 import './TermsAndPolicy.scss';
 
 export default function TermsAndPolicy() {
   const { hash } = useLocation();
+  const [activeId, setActiveId] = useState('introduction');
 
+  // Deep links such as /terms-and-policy#privacy or #ai-safety
   useEffect(() => {
-    if (hash) {
-      const el = document.querySelector(hash);
-      el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    if (!hash) return undefined;
+    const t = setTimeout(() => {
+      document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 60);
+    return () => clearTimeout(t);
   }, [hash]);
+
+  // Highlight the section being read in the "On this page" list
+  useEffect(() => {
+    const sections = [...document.querySelectorAll('.docs-section')];
+    if (!sections.length) return undefined;
+    const io = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible[0]) setActiveId(visible[0].target.id);
+      },
+      { rootMargin: '-96px 0px -65% 0px', threshold: 0 }
+    );
+    sections.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
 
   const scrollToSection = (e, id) => {
     e.preventDefault();
@@ -28,7 +46,7 @@ export default function TermsAndPolicy() {
       <aside className="docs-sidebar">
         <div className="docs-sidebar__header">
           <Link to="/" className="docs-sidebar__back">
-            <ArrowLeft size={16} /> Back to app
+            <ArrowLeft size={16} /> Back to home
           </Link>
           <div className="docs-sidebar__logo">
             <Shield size={20} className="text-purple" />
@@ -36,30 +54,30 @@ export default function TermsAndPolicy() {
           </div>
         </div>
 
-        <nav className="docs-nav">
+        <nav className="docs-nav" aria-label="Documentation">
           <div className="docs-nav__section">
             <h4 className="docs-nav__title">Overview</h4>
-            <a href="#" className="docs-nav__link"><Github size={16} /> GitHub</a>
-            <a href="#" className="docs-nav__link"><Lock size={16} /> AI Safety</a>
+            <a href="#github-data" className="docs-nav__link" onClick={(e) => scrollToSection(e, 'github-data')}><Github size={16} /> GitHub</a>
+            <a href="#ai-safety" className="docs-nav__link" onClick={(e) => scrollToSection(e, 'ai-safety')}><Lock size={16} /> AI Safety</a>
           </div>
 
           <div className="docs-nav__section">
             <h4 className="docs-nav__title">Legal</h4>
-            <a href="#" className="docs-nav__link docs-nav__link--active"><FileText size={16} /> Privacy Policy</a>
-            <a href="#" className="docs-nav__link"><FileText size={16} /> Terms of Service</a>
-            <a href="#" className="docs-nav__link"><FileText size={16} /> Cookie Policy</a>
+            <a href="#privacy" className="docs-nav__link docs-nav__link--active" onClick={(e) => scrollToSection(e, 'privacy')}><FileText size={16} /> Privacy Policy</a>
+            <span className="docs-nav__link docs-nav__link--disabled"><FileText size={16} /> Terms of Service (Soon)</span>
+            <span className="docs-nav__link docs-nav__link--disabled"><FileText size={16} /> Cookie Policy (Soon)</span>
           </div>
 
           <div className="docs-nav__section">
             <h4 className="docs-nav__title">Integrations</h4>
-            <a href="#" className="docs-nav__link"><GitMerge size={16} /> GitHub Services</a>
-            <a href="#" className="docs-nav__link docs-nav__link--disabled"><GitMerge size={16} /> GitLab (Soon)</a>
+            <Link to="/github-services" className="docs-nav__link"><GitMerge size={16} /> GitHub Services</Link>
+            <span className="docs-nav__link docs-nav__link--disabled"><GitMerge size={16} /> GitLab (Soon)</span>
           </div>
 
           <div className="docs-nav__section">
             <h4 className="docs-nav__title">Security</h4>
-            <a href="#" className="docs-nav__link"><Activity size={16} /> AI Safety</a>
-            <a href="#" className="docs-nav__link"><Lock size={16} /> Permissions</a>
+            <a href="#ai-safety" className="docs-nav__link" onClick={(e) => scrollToSection(e, 'ai-safety')}><Activity size={16} /> AI Safety</a>
+            <a href="#permissions" className="docs-nav__link" onClick={(e) => scrollToSection(e, 'permissions')}><Lock size={16} /> Permissions</a>
           </div>
         </nav>
       </aside>
@@ -71,7 +89,7 @@ export default function TermsAndPolicy() {
             <span>Hora</span> <ChevronRight size={14} /> <span>Legal</span> <ChevronRight size={14} /> <span className="current">Privacy Policy</span>
           </div>
 
-          <header className="docs-header">
+          <header className="docs-header" id="privacy">
             <h1 className="docs-title">Privacy Policy</h1>
             <div className="docs-meta">
               <span className="docs-meta__item">Last updated: 16 March 2026</span>
@@ -96,13 +114,13 @@ export default function TermsAndPolicy() {
             <section id="information-collected" className="docs-section">
               <h2><span className="section-num">2</span> Information We Collect</h2>
               
-              <h3>2.1 Personal Data</h3>
+              <h3 id="personal-data">2.1 Personal Data</h3>
               <p>We collect personally identifiable information ("Personal Data") that you voluntarily provide to us. This may include your name, email address, phone number, and billing information. You may provide this information when you sign up for our services, contact us for inquiries, or participate in surveys and promotions.</p>
               
-              <h3>2.2 Non-Personal Data</h3>
+              <h3 id="non-personal-data">2.2 Non-Personal Data</h3>
               <p>In addition to Personal Data, we collect non-personal information that cannot be used to identify you individually. This includes data such as your IP address, browser type, operating system, referring URLs, pages viewed, and the dates/times of your visits.</p>
 
-              <h3>2.3 GitHub Integration Data</h3>
+              <h3 id="github-integration-data">2.3 GitHub Integration Data</h3>
               <p>When you connect Hora to a GitHub organisation, we access repository data through the GitHub Apps authentication model. We only access the minimum data required to compute analytics. See the GitHub Data section for a complete breakdown.</p>
             </section>
 
@@ -367,11 +385,10 @@ export default function TermsAndPolicy() {
           
           <footer className="docs-footer">
             <div className="docs-footer__links">
-              <Link to="/terms-and-policy">Privacy Policy</Link>
-              <Link to="/terms-and-policy">Terms of Service</Link>
-              <Link to="/terms-and-policy">Cookie Policy</Link>
-              <Link to="/terms-and-policy">Security</Link>
-              <Link to="/terms-and-policy">Status</Link>
+              <a href="#privacy" onClick={(e) => scrollToSection(e, 'privacy')}>Privacy Policy</a>
+              <a href="#ai-safety" onClick={(e) => scrollToSection(e, 'ai-safety')}>Security</a>
+              <a href="#permissions" onClick={(e) => scrollToSection(e, 'permissions')}>Permissions</a>
+              <a href="#contact" onClick={(e) => scrollToSection(e, 'contact')}>Contact</a>
             </div>
             <p>© {new Date().getFullYear()} Hora System Inc. All rights reserved.</p>
           </footer>
@@ -381,23 +398,23 @@ export default function TermsAndPolicy() {
       {/* Right Sidebar (Table of Contents) */}
       <aside className="docs-toc">
         <h4>On this page</h4>
-        <nav>
-          <a href="#introduction" onClick={(e) => scrollToSection(e, 'introduction')}>1. Introduction</a>
-          <a href="#information-collected" onClick={(e) => scrollToSection(e, 'information-collected')}>2. Information We Collect</a>
+        <nav aria-label="On this page">
+          <a href="#introduction" className={activeId === 'introduction' ? 'is-active' : undefined} aria-current={activeId === 'introduction' ? 'true' : undefined} onClick={(e) => scrollToSection(e, 'introduction')}>1. Introduction</a>
+          <a href="#information-collected" className={activeId === 'information-collected' ? 'is-active' : undefined} aria-current={activeId === 'information-collected' ? 'true' : undefined} onClick={(e) => scrollToSection(e, 'information-collected')}>2. Information We Collect</a>
           <div className="docs-toc__sub">
-            <a href="#information-collected">2.1 Personal Data</a>
-            <a href="#information-collected">2.2 Non-Personal Data</a>
-            <a href="#information-collected">2.3 GitHub Data</a>
+            <a href="#personal-data" onClick={(e) => scrollToSection(e, 'personal-data')}>2.1 Personal Data</a>
+            <a href="#non-personal-data" onClick={(e) => scrollToSection(e, 'non-personal-data')}>2.2 Non-Personal Data</a>
+            <a href="#github-integration-data" onClick={(e) => scrollToSection(e, 'github-integration-data')}>2.3 GitHub Data</a>
           </div>
-          <a href="#how-we-use" onClick={(e) => scrollToSection(e, 'how-we-use')}>3. How We Use Your Information</a>
-          <a href="#sharing" onClick={(e) => scrollToSection(e, 'sharing')}>4. Sharing Your Information</a>
-          <a href="#github-data" onClick={(e) => scrollToSection(e, 'github-data')}>5. GitHub Data Usage</a>
-          <a href="#ai-safety" onClick={(e) => scrollToSection(e, 'ai-safety')}>6. AI Safety</a>
-          <a href="#permissions" onClick={(e) => scrollToSection(e, 'permissions')}>7. Permissions</a>
-          <a href="#user-control" onClick={(e) => scrollToSection(e, 'user-control')}>8. User Control</a>
-          <a href="#data-retention" onClick={(e) => scrollToSection(e, 'data-retention')}>9. Data Retention</a>
-          <a href="#changes" onClick={(e) => scrollToSection(e, 'changes')}>10. Changes</a>
-          <a href="#contact" onClick={(e) => scrollToSection(e, 'contact')}>11. Contact Us</a>
+          <a href="#how-we-use" className={activeId === 'how-we-use' ? 'is-active' : undefined} aria-current={activeId === 'how-we-use' ? 'true' : undefined} onClick={(e) => scrollToSection(e, 'how-we-use')}>3. How We Use Your Information</a>
+          <a href="#sharing" className={activeId === 'sharing' ? 'is-active' : undefined} aria-current={activeId === 'sharing' ? 'true' : undefined} onClick={(e) => scrollToSection(e, 'sharing')}>4. Sharing Your Information</a>
+          <a href="#github-data" className={activeId === 'github-data' ? 'is-active' : undefined} aria-current={activeId === 'github-data' ? 'true' : undefined} onClick={(e) => scrollToSection(e, 'github-data')}>5. GitHub Data Usage</a>
+          <a href="#ai-safety" className={activeId === 'ai-safety' ? 'is-active' : undefined} aria-current={activeId === 'ai-safety' ? 'true' : undefined} onClick={(e) => scrollToSection(e, 'ai-safety')}>6. AI Safety</a>
+          <a href="#permissions" className={activeId === 'permissions' ? 'is-active' : undefined} aria-current={activeId === 'permissions' ? 'true' : undefined} onClick={(e) => scrollToSection(e, 'permissions')}>7. Permissions</a>
+          <a href="#user-control" className={activeId === 'user-control' ? 'is-active' : undefined} aria-current={activeId === 'user-control' ? 'true' : undefined} onClick={(e) => scrollToSection(e, 'user-control')}>8. User Control</a>
+          <a href="#data-retention" className={activeId === 'data-retention' ? 'is-active' : undefined} aria-current={activeId === 'data-retention' ? 'true' : undefined} onClick={(e) => scrollToSection(e, 'data-retention')}>9. Data Retention</a>
+          <a href="#changes" className={activeId === 'changes' ? 'is-active' : undefined} aria-current={activeId === 'changes' ? 'true' : undefined} onClick={(e) => scrollToSection(e, 'changes')}>10. Changes</a>
+          <a href="#contact" className={activeId === 'contact' ? 'is-active' : undefined} aria-current={activeId === 'contact' ? 'true' : undefined} onClick={(e) => scrollToSection(e, 'contact')}>11. Contact Us</a>
         </nav>
       </aside>
     </div>

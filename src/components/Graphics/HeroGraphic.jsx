@@ -13,8 +13,8 @@ export default function HeroGraphic() {
           </linearGradient>
           
           <linearGradient id="purple-grad" x1="0" y1="0" x2="1" y2="1">
-            <stop stopColor="#8b5cf6" />
-            <stop offset="1" stopColor="#c084fc" />
+            <stop stopColor="#6366f1" />
+            <stop offset="1" stopColor="#818cf8" />
           </linearGradient>
           
           <linearGradient id="blue-grad" x1="0" y1="0" x2="1" y2="1">
@@ -23,8 +23,8 @@ export default function HeroGraphic() {
           </linearGradient>
           
           <linearGradient id="pink-grad" x1="0" y1="0" x2="1" y2="1">
-            <stop stopColor="#f43f5e" />
-            <stop offset="1" stopColor="#fb7185" />
+            <stop stopColor="#f5a53a" />
+            <stop offset="1" stopColor="#f8c26b" />
           </linearGradient>
 
           {/* Shadows */}
@@ -93,16 +93,16 @@ export default function HeroGraphic() {
               <circle cx="70" cy="120" r="10" fill="#ffffff" stroke="url(#purple-grad)" strokeWidth="4" filter="url(#glow-purple)" />
               {/* Chip background for PR MERGED avoiding strike-through */}
               <g transform="translate(88, 108)">
-                <rect x="0" y="0" width="78" height="22" rx="6" fill="#ffffff" stroke="#ede9fe" strokeWidth="1.5" filter="drop-shadow(0 2px 4px rgba(0,0,0,0.04))" />
-                <text x="39" y="15" fontSize="10" fontWeight="700" fill="#8b5cf6" fontFamily="sans-serif" textAnchor="middle">PR MERGED</text>
+                <rect x="0" y="0" width="78" height="22" rx="6" fill="#ffffff" stroke="#e0e7ff" strokeWidth="1.5" filter="drop-shadow(0 2px 4px rgba(0,0,0,0.04))" />
+                <text x="39" y="15" fontSize="10" fontWeight="700" fill="#6366f1" fontFamily="sans-serif" textAnchor="middle">PR MERGED</text>
               </g>
             </motion.g>
             <motion.g initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 1.0 }}>
               <circle cx="20" cy="200" r="8" fill="#ffffff" stroke="url(#pink-grad)" strokeWidth="4" />
               {/* Chip background for DEPLOYED avoiding strike-through */}
               <g transform="translate(36, 188)">
-                <rect x="0" y="0" width="70" height="22" rx="6" fill="#ffffff" stroke="#ffe4e6" strokeWidth="1.5" filter="drop-shadow(0 2px 4px rgba(0,0,0,0.04))" />
-                <text x="35" y="15" fontSize="10" fontWeight="700" fill="#f43f5e" fontFamily="sans-serif" textAnchor="middle">DEPLOYED</text>
+                <rect x="0" y="0" width="70" height="22" rx="6" fill="#ffffff" stroke="#fff1dc" strokeWidth="1.5" filter="drop-shadow(0 2px 4px rgba(0,0,0,0.04))" />
+                <text x="35" y="15" fontSize="10" fontWeight="700" fill="#f5a53a" fontFamily="sans-serif" textAnchor="middle">DEPLOYED</text>
               </g>
             </motion.g>
           </g>
@@ -137,7 +137,7 @@ export default function HeroGraphic() {
           
           {/* Connection Particles */}
           <motion.circle 
-            r="4" fill="#8b5cf6" filter="url(#glow-purple)"
+            r="4" fill="#6366f1" filter="url(#glow-purple)"
             animate={{ 
               offsetDistance: ["0%", "100%"],
               opacity: [0, 1, 0]
@@ -164,8 +164,8 @@ export default function HeroGraphic() {
               <rect x="8" y="36" width="89" height="72" rx="6" fill="#ffffff" stroke="#cbd5e1" strokeWidth="1" style={{ filter: 'drop-shadow(0 4px 6px rgba(0,0,0,0.02))' }} />
               <text x="16" y="52" fontSize="9" fontWeight="700" fill="#3b82f6" fontFamily="sans-serif">HOR-214 · 3pts</text>
               <text x="16" y="66" fontSize="10" fontWeight="600" fill="#1e293b" fontFamily="sans-serif">Retry webhooks</text>
-              <rect x="16" y="76" width="34" height="14" rx="4" fill="#ede9fe" />
-              <text x="33" y="87" fontSize="8" fontWeight="700" fill="#7c3aed" fontFamily="sans-serif" textAnchor="middle">Priya (87)</text>
+              <rect x="16" y="76" width="34" height="14" rx="4" fill="#e0e7ff" />
+              <text x="33" y="87" fontSize="8" fontWeight="700" fill="#4f46e5" fontFamily="sans-serif" textAnchor="middle">Priya (87)</text>
               <circle cx="83" cy="83" r="5" fill="#10b981" title="In progress" />
             </motion.g>
 
@@ -175,11 +175,11 @@ export default function HeroGraphic() {
               animate={{ y: 0, opacity: 1 }} 
               transition={{ delay: 1.7 }}
             >
-              <rect x="128" y="36" width="89" height="74" rx="6" fill="#ffffff" stroke="#8b5cf6" strokeWidth="1.5" style={{ filter: 'drop-shadow(0 4px 12px rgba(139,92,246,0.12))' }} />
-              <text x="136" y="52" fontSize="9" fontWeight="700" fill="#8b5cf6" fontFamily="sans-serif">HOR-198 · 5pts</text>
+              <rect x="128" y="36" width="89" height="74" rx="6" fill="#ffffff" stroke="#6366f1" strokeWidth="1.5" style={{ filter: 'drop-shadow(0 4px 12px rgba(99, 102, 241,0.12))' }} />
+              <text x="136" y="52" fontSize="9" fontWeight="700" fill="#6366f1" fontFamily="sans-serif">HOR-198 · 5pts</text>
               <text x="136" y="66" fontSize="10" fontWeight="600" fill="#1e293b" fontFamily="sans-serif">OAuth callback</text>
-              <rect x="136" y="76" width="58" height="14" rx="4" fill="#f3e8ff" />
-              <text x="165" y="87" fontSize="8" fontWeight="700" fill="#7c3aed" fontFamily="sans-serif" textAnchor="middle">PR #84 merged ✓</text>
+              <rect x="136" y="76" width="58" height="14" rx="4" fill="#e8ecff" />
+              <text x="165" y="87" fontSize="8" fontWeight="700" fill="#4f46e5" fontFamily="sans-serif" textAnchor="middle">PR #84 merged ✓</text>
             </motion.g>
             
             {/* Done Card 2: Ticket HOR-205 (from Deployed) */}
@@ -206,7 +206,7 @@ export default function HeroGraphic() {
           transition={{ y: { duration: 5, repeat: Infinity, ease: "easeInOut" }, opacity: { duration: 0.8, delay: 2.2 } }}
         >
           <rect x="390" y="440" width="170" height="40" rx="20" fill="#ffffff" stroke="#e2e8f0" strokeWidth="1" style={{ filter: 'drop-shadow(0 10px 15px rgba(0,0,0,0.05))' }} />
-          <path d="M405 460 L410 455 L415 463 L422 453" stroke="#8b5cf6" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+          <path d="M405 460 L410 455 L415 463 L422 453" stroke="#6366f1" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" />
           <text x="430" y="465" fontSize="11" fontWeight="700" fill="#334155" fontFamily="sans-serif">Sample · Velocity +18%</text>
         </motion.g>
 

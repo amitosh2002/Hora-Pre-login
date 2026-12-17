@@ -351,28 +351,47 @@ export default function HoraServicesIntro() {
       {/* FAQ */}
       <section id="faq" style={{ paddingTop: 0 }}>
         <div className="wrap faqw">
-          <p className="eye rv">FAQ</p>
-          <h2 className="rv">Questions, answered.</h2>
-          <div className="rv" style={{ marginTop: 32 }}>
+          <h2>Questions, answered.</h2>
+          <div style={{ marginTop: 32 }}>
             <details>
               <summary>What is Hora?</summary>
-              <p>Hora is a GitHub-native sprint planning and DORA metrics platform for engineering teams. It turns your commits, PRs and deploys into a living sprint board.</p>
+              <p>Hora is an engineering management platform that brings project management, sprint planning, GitHub activity, engineering analytics, and AI-powered insights together in one place. It helps engineering teams plan work, track progress, understand performance, and make better decisions.</p>
             </details>
             <details>
-              <summary>How does the board update itself?</summary>
-              <p>Reference a ticket in a branch, commit or PR. Hora reads pushes, reviews, merges and deploys from GitHub and moves the ticket to match.</p>
+              <summary>What can we do with Hora?</summary>
+              <p>Manage projects, organize tickets, plan sprints, collaborate with your team, monitor engineering metrics, and use AI-powered assistance to streamline everyday workflows.</p>
             </details>
             <details>
-              <summary>Which metrics does Hora track?</summary>
-              <p>The four DORA metrics: deployment frequency, lead time for changes, change failure rate and time to restore service.</p>
+              <summary>How does Hora integrate with GitHub?</summary>
+              <p>Hora connects with GitHub to bring repository activity, commits, pull requests, and deployment-related information into your engineering workflow. Teams can link branches and pull requests to tickets, making development progress easier to track.</p>
             </details>
             <details>
-              <summary>What is Friday?</summary>
-              <p>Friday is Hora’s AI ticket routing. It suggests an owner for each new ticket based on who knows that part of the code.</p>
+              <summary>Which engineering metrics does Hora track?</summary>
+              <p>Hora supports the four DORA metrics: Deployment Frequency, Lead Time for Changes, Change Failure Rate, and Time to Restore Service. These metrics help teams understand delivery performance and identify opportunities for improvement.</p>
             </details>
             <details>
-              <summary>Do we need to change how we work?</summary>
-              <p>No new habits. If your team already uses branches and pull requests, Hora works from what you do today.</p>
+              <summary>What is Friday AI?</summary>
+              <p>Friday is Hora's AI-powered project manager. It helps teams understand project context, work with tickets, analyze sprint progress, and get intelligent recommendations for task assignment and project execution.</p>
+            </details>
+            <details>
+              <summary>Does Hora support automatic ticket assignment?</summary>
+              <p>Yes. Hora's auto-assignment capabilities help identify suitable team members based on factors such as skills, domain knowledge, previous experience, workload, and availability. Teams can configure assignment strategies and approval workflows.</p>
+            </details>
+            <details>
+              <summary>Can we customize project workflows?</summary>
+              <p>Yes. Projects can have their own workflows, ticket types, priorities, labels, and project rules. Teams can configure automation such as ticket assignment and what happens to unfinished tickets when a sprint is completed.</p>
+            </details>
+            <details>
+              <summary>Can we connect AI coding assistants to Hora?</summary>
+              <p>Yes. Hora supports MCP connectivity, allowing compatible AI clients such as Claude, Codex, and Antigravity to interact with Hora's project context and supported tools.</p>
+            </details>
+            <details>
+              <summary>Do we need to change how our engineering team works?</summary>
+              <p>No. Hora is designed to fit into your existing development workflow. You can continue using your familiar GitHub processes while bringing project tracking, analytics, and AI assistance into a unified workspace.</p>
+            </details>
+            <details>
+              <summary>Who is Hora built for?</summary>
+              <p>Hora is designed for software engineering teams, developers, project managers, engineering leaders, and organizations that want better visibility into project execution and software delivery performance.</p>
             </details>
           </div>
         </div>

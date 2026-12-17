@@ -1,10 +1,8 @@
-import React, { useState, useEffect, Suspense, lazy } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { PlayCircle, X } from 'lucide-react';
-import { FRIDAY_TECHNICAL_SCENES } from '../../../components/FridayStoryboard/fridayScenes';
+import FridayVideoDemo from '../../../components/FridayVideoDemo/FridayVideoDemo';
 import './FridayPage.scss';
-
-const FridayStoryboard = lazy(() => import('../../../components/FridayStoryboard'));
 
 export default function FridayPage() {
   const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
@@ -226,17 +224,9 @@ export default function FridayPage() {
         </div>
       </div>
 
-      {/* 7-Step Interactive Storyboard */}
+      {/* Friday Video Demo Section */}
       <section className="fp-sec" style={{ paddingTop: '48px' }}>
-        <Suspense fallback={<div style={{ minHeight: '400px', background: 'var(--bg)' }} />}>
-          <FridayStoryboard
-            scenes={FRIDAY_TECHNICAL_SCENES}
-            heading="The Deterministic Engine in Action"
-            subtitle="Follow ticket HOR-214 through Friday's complete seven-step evaluation pipeline, from manifest inspection to automated standup reporting."
-            badge="Interactive Pipeline Simulation"
-            showArticleLink={false}
-          />
-        </Suspense>
+        <FridayVideoDemo />
       </section>
 
       {/* 3-Step Strip */}
@@ -294,7 +284,6 @@ export default function FridayPage() {
 
       {/* FAQ */}
       <section className="fp-sec faqw">
-        <p className="eye">FAQ</p>
         <h2>Questions about Friday.</h2>
         <div style={{ marginTop: '28px' }}>
           {faqs.map((item) => (

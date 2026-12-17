@@ -1,5 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import teamSvg from '../../assets/illustrations/undraw_meet-the-team_fau8.svg';
+import IndiaFlag from './IndiaFlag';
 import './Footer.scss';
 
 export default function Footer() {

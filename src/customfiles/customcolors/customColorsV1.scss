@@ -1,20 +1,48 @@
 // ============================================================================
-// Hora Services - Playful Vibrant Theme
+// Hora — Light Blue Theme (Canva redesign, matched to app.hora.team)
+// Light, airy surfaces · indigo-blue primary · cyan glow · navy headings
+// Mirror of the CSS variables declared in src/index.css
 // ============================================================================
 
-// ── palette ─────────────────────────────────────────────────────────────────
-$primary: #2b395f;       // Deep Blue
-$primary-light: #3d4f7c; // Lighter Blue
-$primary-dark: #1b243f;  // Darker Blue
+// ── brand ───────────────────────────────────────────────────────────────────
+$brand:        #6366f1;   // primary action
+$brand-dark:   #4f46e5;
+$brand-deep:   #4338ca;
+$brand-soft:   #818cf8;
+$brand-tint:   #e0e7ff;
+$brand-wash:   #f5f6ff;
 
-// Accent Colors from Reference
-$pink: #ff2d88;
-$pink-light: #ff6db0;
-$green-accent: #2e664f;
-$yellow-accent: #ffd868;
-$light-blue-accent: #e5f1ff;
-$bg-offwhite: #fafbfa;
+$cyan:         #06b6d4;
+$cyan-soft:    #67e8f9;
+$cyan-tint:    #dff6fb;
 
+$blue:         #3b82f6;
+$blue-tint:    #e0f0ff;
+$amber:        #f5a53a;
+$amber-tint:   #fff1dc;
+$peach:        #fde2cf;
+
+$navy:         #111827;   // headings
+$navy-deep:    #17144a;
+
+// ── legacy aliases (kept so existing partials still compile) ────────────────
+$primary:        $navy;
+$primary-light:  $brand-soft;
+$primary-dark:   $brand-deep;
+$pink:           $brand;
+$pink-light:     $brand-soft;
+$brand-accent:   $brand-dark;
+$yellow-accent:  $amber;
+$light-blue-accent: $blue-tint;
+$bg-offwhite:    #fbfdfc;
+$navy-dark:      $navy;
+$primary-teal:   $brand;
+$border-gray:    #e2e8f0;
+$bg-light:       #f8fafc;
+$container-max:  1280px;
+$radius:         8px;
+
+// ── neutrals ────────────────────────────────────────────────────────────────
 $slate-50:  #f8fafc;
 $slate-100: #f1f5f9;
 $slate-200: #e2e8f0;
@@ -27,6 +55,5 @@ $slate-800: #1e293b;
 $slate-900: #0f172a;
 
 $white: #ffffff;
-$green: #10b981;
 $red: #ef4444;
 $yellow: #f59e0b;

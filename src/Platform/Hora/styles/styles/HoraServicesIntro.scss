@@ -1,5 +1,4 @@
 .revamp-landing {
-  background: var(--bg);
   color: var(--ink);
 
   .hero {
@@ -7,19 +6,6 @@
     padding: 150px 0 70px;
     text-align: center;
     overflow: hidden;
-
-    &:before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(var(--line) 1px, transparent 1px),
-        linear-gradient(90deg, var(--line) 1px, transparent 1px);
-      background-size: 64px 64px;
-      mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 30%, transparent 75%);
-      -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 30%, transparent 75%);
-      opacity: 0.55;
-    }
 
     > * {
       position: relative;
@@ -539,17 +525,52 @@
 
   .faqw {
     max-width: 760px;
+    position: relative;
+
+    &::before {
+      content: "FAQ";
+      position: absolute;
+      top: -12px;
+      right: 0;
+      font-size: clamp(5rem, 12vw, 9rem);
+      font-weight: 800;
+      letter-spacing: -0.05em;
+      line-height: 0.9;
+      color: rgba(15, 17, 23, 0.05);
+      pointer-events: none;
+      user-select: none;
+      z-index: 0;
+    }
+
+    > * {
+      position: relative;
+      z-index: 1;
+    }
 
     details {
       border-bottom: 1px solid var(--line);
       padding: 18px 0;
+      interpolate-size: allow-keywords;
 
       &:first-of-type {
         border-top: 1px solid var(--line);
       }
 
+      &::details-content {
+        block-size: 0;
+        opacity: 0;
+        overflow: hidden;
+        transition: block-size 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease, content-visibility 0.32s allow-discrete;
+      }
+
+      &[open]::details-content {
+        block-size: auto;
+        opacity: 1;
+      }
+
       &[open] summary::after {
         content: "\2212";
+        transform: rotate(180deg);
       }
 
       p {
@@ -566,6 +587,8 @@
       display: flex;
       justify-content: space-between;
       gap: 16px;
+      user-select: none;
+      -webkit-user-select: none;
 
       &::-webkit-details-marker {
         display: none;
@@ -575,6 +598,7 @@
         content: "+";
         color: var(--dim);
         font-family: var(--mono);
+        transition: transform 0.25s ease;
       }
     }
   }

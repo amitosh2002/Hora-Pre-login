@@ -1,4 +1,5 @@
 import React from 'react';
+import SectionDivider from '../../../components/SectionDivider/SectionDivider';
 import { Link } from 'react-router-dom';
 import {
   BarChart3,
@@ -11,7 +12,7 @@ import {
 } from 'lucide-react';
 import { motion } from 'framer-motion';
 import './styles/OverviewPage.scss';
-import AnalyticsDashboardGraphic from '../../../components/Graphics/AnalyticsDashboardGraphic';
+import OverviewHeroIllustration from '../../../components/Graphics/OverviewHeroIllustration';
 
 import coWorkingSvg from '../../../assets/illustrations/undraw_co-working_becw.svg';
 import launchShipSvg from '../../../assets/illustrations/undraw_launch_ship.svg';
@@ -28,7 +29,7 @@ export default function OverviewPage() {
         'Capacity & burn-down — logged time against defined working hours'
       ],
       icon: LayoutDashboard,
-      gradientStart: '#f43f5e',
+      gradientStart: '#f5a53a',
       gradientEnd: '#f97316',
       shadowColor: 'rgba(249, 115, 22, 0.25)',
       bulletColor: '#f97316'
@@ -58,10 +59,10 @@ export default function OverviewPage() {
         '@mentions — notify the right person without leaving the board'
       ],
       icon: MessageSquare,
-      gradientStart: '#8b5cf6',
-      gradientEnd: '#d946ef',
-      shadowColor: 'rgba(139, 92, 246, 0.25)',
-      bulletColor: '#8b5cf6'
+      gradientStart: '#6366f1',
+      gradientEnd: '#06b6d4',
+      shadowColor: 'rgba(99, 102, 241, 0.25)',
+      bulletColor: '#6366f1'
     },
     {
       title: '04 Govern',
@@ -161,7 +162,7 @@ export default function OverviewPage() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
-              style={{ color: '#8b5cf6', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '16px', fontSize: '14px' }}
+              style={{ marginBottom: '20px' }}
             >
               The platform
             </motion.div>
@@ -171,7 +172,6 @@ export default function OverviewPage() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.1 }}
-              style={{ fontSize: '48px' }}
             >
               Four tools that share one source of truth — your repos.
             </motion.h1>
@@ -191,10 +191,10 @@ export default function OverviewPage() {
               transition={{ duration: 0.6, delay: 0.3 }}
               style={{ display: 'flex', gap: '16px', marginTop: '16px' }}
             >
-              <button style={{ background: '#8b5cf6', color: 'white', padding: '16px 32px', borderRadius: '12px', fontSize: '16px', fontWeight: 600, border: 'none', cursor: 'pointer', transition: 'background 0.2s' }}>
+              <button style={{ background: '#6366f1', color: 'white', padding: '14px 28px', borderRadius: '6px', fontSize: '16px', fontWeight: 600, border: 'none', cursor: 'pointer', transition: 'background 0.2s' }}>
                 Try for free!
               </button>
-              <button style={{ background: '#ffffff', color: '#1e293b', padding: '16px 32px', borderRadius: '12px', fontSize: '16px', fontWeight: 600, border: '1px solid #e2e8f0', cursor: 'pointer', transition: 'background 0.2s' }}>
+              <button style={{ background: '#ffffff', color: '#1e293b', padding: '14px 28px', borderRadius: '6px', fontSize: '16px', fontWeight: 600, border: '1px solid #e2e8f0', cursor: 'pointer', transition: 'background 0.2s' }}>
                 View Demo
               </button>
             </motion.div>
@@ -206,7 +206,7 @@ export default function OverviewPage() {
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.6, delay: 0.3 }}
           >
-             <AnalyticsDashboardGraphic />
+             <OverviewHeroIllustration />
           </motion.div>
         </div>
       </section>
@@ -216,14 +216,7 @@ export default function OverviewPage() {
         
         {/* Top Header */}
         <div style={{ textAlign: 'center', maxWidth: '800px', margin: '0 auto 80px auto' }}>
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '8px 16px', background: '#fef2f2', color: '#ef4444', borderRadius: '100px', fontSize: '14px', fontWeight: 600, marginBottom: '24px', border: '1px solid #fee2e2' }}
-          >
-            <span style={{ fontSize: '18px' }}>⚡</span> Explore Features
-          </motion.div>
+          <SectionDivider icon={<span aria-hidden="true">⚡</span>}>Explore Features</SectionDivider>
           
           <motion.h2 
             initial={{ opacity: 0, y: 20 }}
@@ -233,7 +226,7 @@ export default function OverviewPage() {
             style={{ fontSize: '48px', fontWeight: 800, color: '#1e293b', lineHeight: 1.1, marginBottom: '24px' }}
           >
             Empower your team: <br />
-            explore the <span style={{ color: '#ec4899' }}>all-in-one</span> platform.
+            explore the <span style={{ color: '#06b6d4' }}>all-in-one</span> platform.
           </motion.h2>
           
           <motion.p 
@@ -260,7 +253,7 @@ export default function OverviewPage() {
              <svg viewBox="0 0 500 700" style={{ width: '100%', maxWidth: '450px', height: 'auto', filter: 'drop-shadow(0 20px 40px rgba(0,0,0,0.05))' }}>
                 <defs>
                   <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#f43f5e" />
+                    <stop offset="0%" stopColor="#f5a53a" />
                     <stop offset="100%" stopColor="#f97316" />
                   </linearGradient>
                   <linearGradient id="g2" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -268,8 +261,8 @@ export default function OverviewPage() {
                     <stop offset="100%" stopColor="#0ea5e9" />
                   </linearGradient>
                   <linearGradient id="g3" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#8b5cf6" />
-                    <stop offset="100%" stopColor="#d946ef" />
+                    <stop offset="0%" stopColor="#6366f1" />
+                    <stop offset="100%" stopColor="#06b6d4" />
                   </linearGradient>
                   <linearGradient id="g4" x1="0%" y1="0%" x2="100%" y2="100%">
                     <stop offset="0%" stopColor="#10b981" />
@@ -288,10 +281,10 @@ export default function OverviewPage() {
                 <path d="M 250 80 L 250 620" stroke="#cbd5e1" strokeWidth="3" strokeDasharray="8 8" />
 
                 {/* Node 1 - Plan */}
-                <path d="M 230 180 L 140 180" stroke="#f43f5e" strokeWidth="3" />
-                <rect x="40" y="130" width="100" height="100" rx="20" fill="white" stroke="#ffe4e6" strokeWidth="2" />
+                <path d="M 230 180 L 140 180" stroke="#f5a53a" strokeWidth="3" />
+                <rect x="40" y="130" width="100" height="100" rx="20" fill="white" stroke="#fff1dc" strokeWidth="2" />
                 <rect x="65" y="155" width="50" height="50" rx="14" fill="url(#g1)" />
-                <circle cx="250" cy="180" r="12" fill="white" stroke="#f43f5e" strokeWidth="4" />
+                <circle cx="250" cy="180" r="12" fill="white" stroke="#f5a53a" strokeWidth="4" />
 
                 {/* Node 2 - Measure */}
                 <path d="M 270 300 L 360 300" stroke="#3b82f6" strokeWidth="3" />
@@ -300,10 +293,10 @@ export default function OverviewPage() {
                 <circle cx="250" cy="300" r="12" fill="white" stroke="#3b82f6" strokeWidth="4" />
 
                 {/* Node 3 - Communicate */}
-                <path d="M 230 420 L 140 420" stroke="#8b5cf6" strokeWidth="3" />
-                <rect x="40" y="370" width="100" height="100" rx="20" fill="white" stroke="#ede9fe" strokeWidth="2" />
+                <path d="M 230 420 L 140 420" stroke="#6366f1" strokeWidth="3" />
+                <rect x="40" y="370" width="100" height="100" rx="20" fill="white" stroke="#e0e7ff" strokeWidth="2" />
                 <rect x="65" y="395" width="50" height="50" rx="14" fill="url(#g3)" />
-                <circle cx="250" cy="420" r="12" fill="white" stroke="#8b5cf6" strokeWidth="4" />
+                <circle cx="250" cy="420" r="12" fill="white" stroke="#6366f1" strokeWidth="4" />
 
                 {/* Node 4 - Govern */}
                 <path d="M 270 540 L 360 540" stroke="#10b981" strokeWidth="3" />
@@ -340,9 +333,7 @@ export default function OverviewPage() {
       <section style={{ background: '#ffffff', padding: '100px 40px', borderTop: '1px solid #f1f5f9' }}>
         <div style={{ maxWidth: '1280px', margin: '0 auto', display: 'grid', gridTemplateColumns: '1.2fr 1fr', gap: '60px', alignItems: 'center' }}>
           <div>
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '6px 14px', background: '#f5f3ff', color: '#7c3aed', borderRadius: '100px', fontSize: '13px', fontWeight: 700, marginBottom: '20px', border: '1px solid #ede9fe' }}>
-              <Sparkles size={14} /> Friday AI Spotlight
-            </div>
+            <SectionDivider align="left" icon={<Sparkles size={14} />}>Friday AI Spotlight</SectionDivider>
             <h2 style={{ fontSize: '42px', fontWeight: 800, color: '#0f172a', lineHeight: 1.2, marginBottom: '20px' }}>
               Meet Friday, the PM that explains itself.
             </h2>
@@ -356,14 +347,14 @@ export default function OverviewPage() {
                   display: 'inline-flex', 
                   alignItems: 'center', 
                   gap: '8px', 
-                  background: '#8b5cf6', 
+                  background: '#6366f1', 
                   color: '#ffffff', 
                   padding: '14px 28px', 
                   borderRadius: '10px', 
                   fontWeight: 700, 
                   fontSize: '15px', 
                   textDecoration: 'none',
-                  boxShadow: '0 4px 14px rgba(139, 92, 246, 0.25)'
+                  boxShadow: '0 4px 14px rgba(99, 102, 241, 0.25)'
                 }}
               >
                 Read Full Friday Article & Specification <ArrowRight size={18} />
@@ -374,7 +365,7 @@ export default function OverviewPage() {
           {/* Feature Teaser Card */}
           <div style={{ background: '#f8fafc', border: '1.5px solid #e2e8f0', borderRadius: '20px', padding: '28px', display: 'flex', flexDirection: 'column', gap: '16px', boxShadow: '0 10px 30px rgba(0,0,0,0.03)' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid #e2e8f0', paddingBottom: '12px' }}>
-              <span style={{ fontSize: '13px', fontWeight: 800, color: '#7c3aed' }}>
+              <span style={{ fontSize: '13px', fontWeight: 800, color: '#4f46e5' }}>
                 Deterministic Architecture
               </span>
               <span style={{ fontSize: '11px', color: '#059669', background: '#ecfdf5', padding: '3px 8px', borderRadius: '4px', fontWeight: 700 }}>
@@ -384,7 +375,7 @@ export default function OverviewPage() {
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
               <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '10px', padding: '12px', display: 'flex', alignItems: 'center', gap: '12px' }}>
-                <span style={{ width: '28px', height: '28px', borderRadius: '6px', background: '#f5f3ff', color: '#7c3aed', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: '12px' }}>6F</span>
+                <span style={{ width: '28px', height: '28px', borderRadius: '6px', background: '#f5f6ff', color: '#4f46e5', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: '12px' }}>6F</span>
                 <div style={{ fontSize: '13px', color: '#1e293b', fontWeight: 600 }}>Six-factor linear capability equation (Skill, Context, Headroom)</div>
               </div>
               <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '10px', padding: '12px', display: 'flex', alignItems: 'center', gap: '12px' }}>
@@ -397,7 +388,7 @@ export default function OverviewPage() {
               </div>
             </div>
 
-            <Link to="/friday" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '10px 14px', background: '#f5f3ff', borderRadius: '8px', color: '#6b21a8', fontSize: '12px', fontWeight: 700, textDecoration: 'none' }}>
+            <Link to="/friday" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '10px 14px', background: '#f5f6ff', borderRadius: '8px', color: '#3730a3', fontSize: '12px', fontWeight: 700, textDecoration: 'none' }}>
               <span>Experience interactive 7-scene storyboard on the dedicated page</span>
               <ArrowRight size={14} />
             </Link>
@@ -411,7 +402,7 @@ export default function OverviewPage() {
         <div style={{ maxWidth: '1280px', margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(400px, 1fr))', gap: '60px', alignItems: 'center', position: 'relative', zIndex: 1 }}>
             
             <div style={{ textAlign: 'left' }}>
-              <div style={{ color: '#8b5cf6', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '16px', fontSize: '14px' }}>How we use AI</div>
+              <SectionDivider align="left">How we use AI</SectionDivider>
               <h2 style={{ fontSize: '36px', fontWeight: 800, color: '#1e293b', marginBottom: '24px' }}>AI that reports, not guesses.</h2>
               
               <p style={{ fontSize: '18px', color: '#475569', lineHeight: 1.6, marginBottom: '40px' }}>
@@ -442,33 +433,33 @@ export default function OverviewPage() {
               transition={{ duration: 0.6 }}
             >
               <svg viewBox="0 0 400 400" style={{ width: '100%', maxWidth: '420px', filter: 'drop-shadow(0 20px 40px rgba(0,0,0,0.05))' }}>
-                <circle cx="200" cy="200" r="140" fill="#f3e8ff" />
-                <circle cx="200" cy="200" r="90" fill="#ede9fe" />
-                <circle cx="200" cy="200" r="50" fill="#ddd6fe" />
+                <circle cx="200" cy="200" r="140" fill="#e8ecff" />
+                <circle cx="200" cy="200" r="90" fill="#e0e7ff" />
+                <circle cx="200" cy="200" r="50" fill="#cfd5fd" />
                 
-                <circle cx="100" cy="140" r="16" fill="#8b5cf6" />
-                <circle cx="300" cy="120" r="12" fill="#a78bfa" />
-                <circle cx="280" cy="300" r="18" fill="#8b5cf6" />
-                <circle cx="120" cy="280" r="14" fill="#a78bfa" />
+                <circle cx="100" cy="140" r="16" fill="#6366f1" />
+                <circle cx="300" cy="120" r="12" fill="#818cf8" />
+                <circle cx="280" cy="300" r="18" fill="#6366f1" />
+                <circle cx="120" cy="280" r="14" fill="#818cf8" />
                 <circle cx="200" cy="60"  r="10" fill="#cbd5e1" />
                 
-                <path d="M 112 150 L 175 185" fill="none" stroke="#c4b5fd" strokeWidth="3" />
-                <path d="M 290 130 L 225 185" fill="none" stroke="#c4b5fd" strokeWidth="3" />
-                <path d="M 270 285 L 220 215" fill="none" stroke="#c4b5fd" strokeWidth="3" />
-                <path d="M 130 270 L 180 215" fill="none" stroke="#c4b5fd" strokeWidth="3" />
+                <path d="M 112 150 L 175 185" fill="none" stroke="#c7d2fe" strokeWidth="3" />
+                <path d="M 290 130 L 225 185" fill="none" stroke="#c7d2fe" strokeWidth="3" />
+                <path d="M 270 285 L 220 215" fill="none" stroke="#c7d2fe" strokeWidth="3" />
+                <path d="M 130 270 L 180 215" fill="none" stroke="#c7d2fe" strokeWidth="3" />
                 
                 <path d="M 110 130 L 190 70" fill="none" stroke="#e2e8f0" strokeWidth="2" strokeDasharray="6 6" />
                 <path d="M 290 115 L 210 70" fill="none" stroke="#e2e8f0" strokeWidth="2" strokeDasharray="6 6" />
                 <path d="M 100 156 L 110 268" fill="none" stroke="#e2e8f0" strokeWidth="2" strokeDasharray="6 6" />
                 
-                <rect x="160" y="160" width="80" height="80" rx="20" fill="#ffffff" stroke="#8b5cf6" strokeWidth="4" />
-                <rect x="180" y="180" width="40" height="40" rx="10" fill="#8b5cf6" />
+                <rect x="160" y="160" width="80" height="80" rx="20" fill="#ffffff" stroke="#6366f1" strokeWidth="4" />
+                <rect x="180" y="180" width="40" height="40" rx="10" fill="#6366f1" />
                 <circle cx="200" cy="200" r="8" fill="#ffffff" />
                 
-                <rect x="150" y="180" width="6" height="40" rx="2" fill="#c4b5fd" />
-                <rect x="244" y="180" width="6" height="40" rx="2" fill="#c4b5fd" />
-                <rect x="180" y="150" width="40" height="6" rx="2" fill="#c4b5fd" />
-                <rect x="180" y="244" width="40" height="6" rx="2" fill="#c4b5fd" />
+                <rect x="150" y="180" width="6" height="40" rx="2" fill="#c7d2fe" />
+                <rect x="244" y="180" width="6" height="40" rx="2" fill="#c7d2fe" />
+                <rect x="180" y="150" width="40" height="6" rx="2" fill="#c7d2fe" />
+                <rect x="180" y="244" width="40" height="6" rx="2" fill="#c7d2fe" />
               </svg>
             </motion.div>
 
@@ -482,7 +473,7 @@ export default function OverviewPage() {
           <h2 style={{ fontSize: '36px', fontWeight: 800, margin: '0 0 16px 0' }}>See it against your own repos.</h2>
           <p style={{ fontSize: '18px', opacity: 0.9, marginBottom: '32px', color: '#cbd5e1' }}>Connect a GitHub org and watch Hora Matrix populate in minutes.</p>
           <button 
-            style={{ background: '#ec4899', color: 'white', padding: '16px 32px', borderRadius: '12px', fontWeight: 700, fontSize: '16px', border: 'none', cursor: 'pointer', transition: 'background 0.2s' }}
+            style={{ background: '#06b6d4', color: 'white', padding: '14px 28px', borderRadius: '6px', fontWeight: 700, fontSize: '16px', border: 'none', cursor: 'pointer', transition: 'background 0.2s' }}
             onClick={() => window.location.href = 'https://app.hora.team'}
           >
             Connect GitHub Org

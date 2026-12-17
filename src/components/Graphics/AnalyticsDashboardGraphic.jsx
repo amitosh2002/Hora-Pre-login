@@ -7,8 +7,8 @@ export default function AnalyticsDashboardGraphic() {
       <svg viewBox="0 0 600 400" className="playful-svg-graphic" preserveAspectRatio="xMidYMid meet" style={{ width: '100%', height: '100%' }}>
         
         {/* Background elements */}
-        <circle cx="60" cy="300" r="30" fill="#8b5cf6" opacity="0.8" />
-        <circle cx="100" cy="340" r="8" fill="#8b5cf6" opacity="0.6" />
+        <circle cx="60" cy="300" r="30" fill="#6366f1" opacity="0.8" />
+        <circle cx="100" cy="340" r="8" fill="#6366f1" opacity="0.6" />
         <rect x="0" y="0" width="80" height="400" fill="#f8fafc" opacity="0.5" />
         
         {/* Floor Shadow */}
@@ -27,12 +27,12 @@ export default function AnalyticsDashboardGraphic() {
         <rect x="160" y="100" width="280" height="170" fill="none" stroke="#cbd5e1" strokeWidth="1.5" />
         
         {/* Bottom Element in Browser */}
-        <circle cx="185" cy="240" r="14" fill="#a78bfa" />
-        <rect x="210" y="235" width="100" height="4" rx="2" fill="#8b5cf6" />
+        <circle cx="185" cy="240" r="14" fill="#818cf8" />
+        <rect x="210" y="235" width="100" height="4" rx="2" fill="#6366f1" />
         <rect x="210" y="245" width="50" height="4" rx="2" fill="#cbd5e1" />
         
         {/* Prominent Floating Purple Card (The core focus of the illustration) */}
-        <rect x="190" y="120" width="190" height="100" rx="6" fill="#8b5cf6" filter="drop-shadow(0 15px 30px rgba(139,92,246,0.25))" />
+        <rect x="190" y="120" width="190" height="100" rx="6" fill="#6366f1" filter="drop-shadow(0 15px 30px rgba(99, 102, 241,0.25))" />
         <rect x="220" y="145" width="130" height="6" rx="3" fill="#ffffff" opacity="0.9" />
         <rect x="220" y="165" width="100" height="6" rx="3" fill="#ffffff" opacity="0.9" />
         <rect x="220" y="185" width="60" height="6" rx="3" fill="#ffffff" opacity="0.9" />
@@ -49,7 +49,7 @@ export default function AnalyticsDashboardGraphic() {
         <rect x="465" y="336" width="28" height="6" rx="3" fill="#0f172a" />
         
         {/* Torso (Purple Top) */}
-        <path d="M 485 190 Q 515 200 515 230 L 505 260 L 470 260 Q 465 220 485 190 Z" fill="#a78bfa" />
+        <path d="M 485 190 Q 515 200 515 230 L 505 260 L 470 260 Q 465 220 485 190 Z" fill="#818cf8" />
         
         {/* Arm / Hand */}
         <path d="M 488 200 Q 460 230 455 255" fill="none" stroke="#d97706" strokeWidth="8" strokeLinecap="round" />

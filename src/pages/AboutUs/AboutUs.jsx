@@ -1,4 +1,5 @@
 import React from 'react';
+import SectionDivider from '../../components/SectionDivider/SectionDivider';
 import { Target, BrainCircuit, Users, CheckCircle2, ArrowRight } from 'lucide-react';
 import { motion } from 'framer-motion';
 import './AboutUs.scss';
@@ -11,7 +12,7 @@ import launchShipSvg from '../../assets/illustrations/undraw_launch_ship.svg';
 
 export default function AboutUs() {
   const navigate = useNavigate();
-  const [activeMilestone, setActiveMilestone] = React.useState(3);
+  const [activeMilestone, setActiveMilestone] = React.useState(5);
 
   const values = [
     {
@@ -38,8 +39,9 @@ export default function AboutUs() {
     { status: 'Shipped', title: 'Multi-tenant architecture', description: 'Org-scoped data across the platform, so teams of any size can run on Hora without data crossing boundaries.' },
     { status: 'Shipped', title: 'SprintFlowBoardV2', description: 'A flow-based board that mirrors real delivery stages instead of a generic three-column layout.' },
     { status: 'Shipped', title: 'Slash commands in chat', description: 'Pull live project data into conversation instead of typing status updates by hand.' },
-    { status: 'In progress', title: 'Hora Matrix v3', description: 'A full redesign of repo-level analytics — deterministic DORA metrics, no AI in the calculation path.' },
-    { status: 'Planned', title: 'AI-generated test coverage on every PR', description: 'Not just a deploy gate — checks that run and report on every pull request.' },
+    { status: 'Shipped', title: 'Hora Metrics & DORA Metrics', description: 'Deterministic repo-level delivery analytics — deployment frequency, lead time, CFR, and MTTR, with no AI in the calculation path.' },
+    { status: 'Shipped', title: 'Friday AI Project Manager', description: 'Automated ticket routing and auto-assignment powered by verified code context, repo signals, and sprint headroom.' },
+    { status: 'In progress', title: 'Marketplace', description: 'Curated developer integrations, workflows, and extensions built directly into your Hora workspace.' },
   ];
 
   const buildPrinciples = [
@@ -61,7 +63,7 @@ export default function AboutUs() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
-              style={{ color: '#8b5cf6', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '16px', fontSize: '14px' }}
+              style={{ marginBottom: '20px' }}
             >
               Company
             </motion.div>
@@ -71,7 +73,7 @@ export default function AboutUs() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.1 }}
-              style={{ fontSize: '56px', maxWidth: '800px' }}
+              style={{ maxWidth: '800px' }}
             >
               We build project management the way developers actually think.
             </motion.h1>
@@ -124,13 +126,13 @@ export default function AboutUs() {
                    
                    <rect x="70" y="140" width="140" height="8" rx="4" fill="#e2e8f0" />
                    <rect x="70" y="160" width="60" height="6" rx="3" fill="#f1f5f9" />
-                   <circle cx="220" cy="145" r="10" fill="#fbcfe8" />
+                   <circle cx="220" cy="145" r="10" fill="#bdeaf3" />
                    
                    {/* Transform arrow */}
                    <path d="M 265 115 L 290 115 M 285 110 L 290 115 L 285 120" fill="none" stroke="#94a3b8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                    
                    {/* Data Chart UI */}
-                   <rect x="305" y="60" width="120" height="110" rx="12" fill="#ffffff" filter="drop-shadow(0 10px 15px rgba(59,130,246,0.15))" stroke="#bfdbfe" strokeWidth="2" />
+                   <rect x="305" y="60" width="120" height="110" rx="12" fill="#ffffff" filter="drop-shadow(0 10px 15px rgba(59, 130, 246,0.15))" stroke="#bfdbfe" strokeWidth="2" />
                    <rect x="325" y="130" width="20" height="20" rx="4" fill="#60a5fa" />
                    <rect x="355" y="100" width="20" height="50" rx="4" fill="#3b82f6" />
                    <rect x="385" y="80" width="20" height="70" rx="4" fill="#2563eb" />
@@ -159,8 +161,8 @@ export default function AboutUs() {
                    <rect width="400" height="250" fill="url(#grid2)" />
                    
                    {/* AI Brain/Bot Icon */}
-                   <rect x="160" y="40" width="80" height="80" rx="40" fill="#ffffff" filter="drop-shadow(0 10px 15px rgba(219,39,119,0.15))" stroke="#fbcfe8" strokeWidth="2" />
-                   <path d="M 190 70 Q 200 60 210 70 T 210 90 Q 200 100 190 90 T 190 70" fill="none" stroke="#db2777" strokeWidth="3" />
+                   <rect x="160" y="40" width="80" height="80" rx="40" fill="#ffffff" filter="drop-shadow(0 10px 15px rgba(219,39,119,0.15))" stroke="#bdeaf3" strokeWidth="2" />
+                   <path d="M 190 70 Q 200 60 210 70 T 210 90 Q 200 100 190 90 T 190 70" fill="none" stroke="#0891b2" strokeWidth="3" />
                    
                    {/* Fixed Metric Box */}
                    <rect x="70" y="150" width="110" height="60" rx="12" fill="#ffffff" filter="drop-shadow(0 10px 15px rgba(0,0,0,0.05))" stroke="#e2e8f0" strokeWidth="1" />
@@ -173,12 +175,12 @@ export default function AboutUs() {
                    
                    {/* AI Text Generation Box */}
                    <rect x="220" y="150" width="140" height="60" rx="12" fill="#ffffff" filter="drop-shadow(0 10px 15px rgba(0,0,0,0.05))" stroke="#e2e8f0" strokeWidth="1" />
-                   <rect x="235" y="165" width="80" height="6" rx="3" fill="#fbcfe8" />
-                   <rect x="235" y="180" width="110" height="6" rx="3" fill="#fbcfe8" />
-                   <rect x="235" y="195" width="60" height="6" rx="3" fill="#fbcfe8" />
+                   <rect x="235" y="165" width="80" height="6" rx="3" fill="#bdeaf3" />
+                   <rect x="235" y="180" width="110" height="6" rx="3" fill="#bdeaf3" />
+                   <rect x="235" y="195" width="60" height="6" rx="3" fill="#bdeaf3" />
                    
                    {/* Sparkles */}
-                   <path d="M 230 60 L 235 70 L 245 75 L 235 80 L 230 90 L 225 80 L 215 75 L 225 70 Z" fill="#f472b6" />
+                   <path d="M 230 60 L 235 70 L 245 75 L 235 80 L 230 90 L 225 80 L 215 75 L 225 70 Z" fill="#67e8f9" />
                  </svg>
               </div>
               <div style={{ padding: '32px' }}>
@@ -207,8 +209,8 @@ export default function AboutUs() {
                    <path d="M 140 125 L 200 80 L 260 125 L 200 170 Z" fill="none" stroke="#e2e8f0" strokeWidth="2" strokeDasharray="4 4" />
                    
                    {/* Top User */}
-                   <rect x="160" y="30" width="80" height="90" rx="12" fill="#ffffff" filter="drop-shadow(0 10px 15px rgba(139,92,246,0.15))" stroke="#ddd6fe" strokeWidth="2" />
-                   <circle cx="200" cy="60" r="16" fill="#c4b5fd" />
+                   <rect x="160" y="30" width="80" height="90" rx="12" fill="#ffffff" filter="drop-shadow(0 10px 15px rgba(99, 102, 241,0.15))" stroke="#cfd5fd" strokeWidth="2" />
+                   <circle cx="200" cy="60" r="16" fill="#c7d2fe" />
                    <rect x="175" y="85" width="50" height="6" rx="3" fill="#e2e8f0" />
                    <rect x="185" y="97" width="30" height="4" rx="2" fill="#f1f5f9" />
                    
@@ -225,7 +227,7 @@ export default function AboutUs() {
                    <rect x="275" y="167" width="30" height="4" rx="2" fill="#f1f5f9" />
                    
                    {/* Central Pull Request Icon */}
-                   <rect x="180" y="140" width="40" height="40" rx="20" fill="#8b5cf6" filter="drop-shadow(0 5px 10px rgba(139,92,246,0.3))" />
+                   <rect x="180" y="140" width="40" height="40" rx="20" fill="#6366f1" filter="drop-shadow(0 5px 10px rgba(99, 102, 241,0.3))" />
                    <path d="M 193 160 L 198 165 L 208 155" fill="none" stroke="#ffffff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
                  </svg>
               </div>
@@ -272,8 +274,8 @@ export default function AboutUs() {
                         style={{ position: 'absolute', top: '-90px', width: '220px', background: '#ffffff', borderRadius: '12px', padding: '16px', boxShadow: '0 10px 25px rgba(0,0,0,0.1)', border: '1px solid #e2e8f0', textAlign: 'center', zIndex: 10 }}
                       >
                          <div style={{ fontSize: '13px', fontWeight: 600, color: '#1e293b', marginBottom: '6px' }}>{m.title}</div>
-                         <div style={{ fontSize: '12px', color: '#8b5cf6', fontWeight: 500, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
-                           <span style={{ color: m.status === 'Shipped' ? '#10b981' : m.status === 'In progress' ? '#8b5cf6' : '#94a3b8' }}>✔</span> {m.status}
+                         <div style={{ fontSize: '12px', color: '#6366f1', fontWeight: 500, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
+                           <span style={{ color: m.status === 'Shipped' ? '#10b981' : m.status === 'In progress' ? '#6366f1' : '#94a3b8' }}>✔</span> {m.status}
                          </div>
                          {/* Down arrow tail */}
                          <div style={{ position: 'absolute', bottom: '-6px', left: '50%', transform: 'translateX(-50%) rotate(45deg)', width: '12px', height: '12px', background: '#ffffff', borderRight: '1px solid #e2e8f0', borderBottom: '1px solid #e2e8f0' }}></div>
@@ -319,7 +321,7 @@ export default function AboutUs() {
                   <div>
                     <h4 style={{ fontSize: '16px', fontWeight: 700, color: '#1e293b', margin: '0 0 8px 0' }}>{m.title}</h4>
                     <p style={{ fontSize: '14px', color: '#64748b', margin: 0, lineHeight: 1.6 }}>{m.description}</p>
-                    <div style={{ marginTop: '12px', fontSize: '12px', fontWeight: 600, color: m.status === 'Shipped' ? '#10b981' : m.status === 'In progress' ? '#8b5cf6' : '#94a3b8' }}>{m.status}</div>
+                    <div style={{ marginTop: '12px', fontSize: '12px', fontWeight: 600, color: m.status === 'Shipped' ? '#10b981' : m.status === 'In progress' ? '#6366f1' : '#94a3b8' }}>{m.status}</div>
                   </div>
                 </motion.div>
              ))}
@@ -332,7 +334,7 @@ export default function AboutUs() {
       <section className="ambient-bg-illu-container" style={{ background: '#f8fafc', padding: '100px 40px', position: 'relative', overflow: 'hidden' }}>
         <img src={inTheOfficeSvg} alt="" className="ambient-bg-illu ambient-bg-illu--bottom-right" aria-hidden="true" style={{ opacity: 0.12, width: '360px', bottom: '-40px', right: '-40px' }} />
         <div style={{ maxWidth: '1280px', margin: '0 auto', textAlign: 'center', position: 'relative', zIndex: 1 }}>
-            <div style={{ color: '#8b5cf6', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '16px', fontSize: '14px' }}>Philosophy</div>
+            <SectionDivider>Philosophy</SectionDivider>
             <h2 style={{ fontSize: '36px', fontWeight: 800, color: '#1e293b', marginBottom: '60px' }}>How we build.</h2>
             
             <div style={{ position: 'relative', display: 'flex', justifyContent: 'space-between', marginTop: '80px', paddingBottom: '40px' }}>
@@ -340,7 +342,7 @@ export default function AboutUs() {
               <div style={{ position: 'absolute', top: '24px', left: '0', right: '0', height: '8px', background: '#e2e8f0', zIndex: 0, borderRadius: '4px' }}></div>
               
               {/* Highlighted track (optional, to show progress) */}
-              <div style={{ position: 'absolute', top: '24px', left: '0', width: '33%', height: '8px', background: '#8b5cf6', zIndex: 0, borderRadius: '4px 0 0 4px' }}></div>
+              <div style={{ position: 'absolute', top: '24px', left: '0', width: '33%', height: '8px', background: '#6366f1', zIndex: 0, borderRadius: '4px 0 0 4px' }}></div>
 
               {buildPrinciples.map((b, i) => (
                 <motion.div 
@@ -352,7 +354,7 @@ export default function AboutUs() {
                   transition={{ duration: 0.5, delay: i * 0.1 }}
                 >
                   {/* Timeline Node */}
-                  <div style={{ width: '56px', height: '56px', borderRadius: '50%', background: i === 0 ? '#8b5cf6' : 'white', border: i === 0 ? '4px solid #ede9fe' : '4px solid #e2e8f0', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '24px', boxShadow: '0 4px 10px rgba(0,0,0,0.05)' }}>
+                  <div style={{ width: '56px', height: '56px', borderRadius: '50%', background: i === 0 ? '#6366f1' : 'white', border: i === 0 ? '4px solid #e0e7ff' : '4px solid #e2e8f0', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '24px', boxShadow: '0 4px 10px rgba(0,0,0,0.05)' }}>
                     <div style={{ fontSize: '18px', fontWeight: 800, color: i === 0 ? 'white' : '#94a3b8' }}>
                       {b.num}
                     </div>
@@ -366,21 +368,6 @@ export default function AboutUs() {
                 </motion.div>
               ))}
             </div>
-        </div>
-      </section>
-
-      {/* CTA Band */}
-      <section className="ambient-bg-illu-container" style={{ padding: '80px 40px', textAlign: 'center', background: '#1e293b', color: 'white', position: 'relative', overflow: 'hidden' }}>
-        <img src={launchShipSvg} alt="" className="ambient-bg-illu ambient-bg-illu--bottom-right" aria-hidden="true" style={{ opacity: 0.12, filter: 'brightness(0) invert(1)', width: '300px', bottom: '-20px', right: '4%' }} />
-        <div style={{ position: 'relative', zIndex: 1 }}>
-          <h2 style={{ fontSize: '36px', fontWeight: 800, marginBottom: '16px' }}>Come build with us.</h2>
-          <p style={{ fontSize: '18px', opacity: 0.9, marginBottom: '32px', color: '#cbd5e1' }}>We're always looking for engineers who care about this kind of detail.</p>
-          <button 
-            style={{ background: '#8b5cf6', color: 'white', padding: '16px 32px', borderRadius: '8px', fontWeight: 700, fontSize: '16px', border: 'none', cursor: 'pointer' }}
-            onClick={() => navigate('/careers')}
-          >
-            View Open Roles
-          </button>
         </div>
       </section>
     </div>

@@ -1,10 +1,47 @@
+/* ============================================================================
+   Hora — Light Blue Theme (Canva redesign, matched to app.hora.team)
+   Light, airy surfaces · indigo-blue primary · cyan glow · navy headings.
+   Every page inherits this file, so the look stays identical site-wide.
+   SCSS mirror: src/customfiles/customcolors/customColorsV1.scss
+   ========================================================================== */
+
 :root {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  /* brand */
+  --hora-brand: #6366f1;
+  --hora-brand-dark: #4f46e5;
+  --hora-brand-deep: #4338ca;
+  --hora-brand-soft: #818cf8;
+  --hora-brand-tint: #e0e7ff;
+  --hora-brand-wash: #f5f6ff;
+  --hora-cyan: #06b6d4;
+  --hora-cyan-soft: #67e8f9;
+  --hora-cyan-tint: #dff6fb;
+  --hora-blue: #3b82f6;
+  --hora-blue-tint: #e0f0ff;
+  --hora-amber: #f5a53a;
+  --hora-amber-tint: #fff1dc;
+  --hora-peach: #fde2cf;
+
+  /* text + surfaces */
+  --hora-navy: #111827;
+  --hora-text: #3b4658;
+  --hora-muted: #64748b;
+  --hora-line: #e4e7f5;
+  --hora-surface: #ffffff;
+  --hora-bg: #ffffff;
+
+  /* shape + depth */
+  --hora-radius-sm: 6px;
+  --hora-radius: 10px;
+  --hora-radius-lg: 20px;
+  --hora-shadow: 0 10px 30px -12px rgba(17, 24, 39, 0.12);
+  --hora-shadow-lg: 0 24px 60px -20px rgba(17, 24, 39, 0.18);
+
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   line-height: 1.5;
   font-weight: 400;
-
-  color: #111827;
-  background-color: #ffffff;
+  color: var(--hora-navy);
+  background-color: var(--hora-bg);
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -12,47 +49,15 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
   min-height: 100vh;
-  background-color: #fafbfa; /* New off-white background */
-}
-
-/* Global Pill Button */
-.btn-pill {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 10px 24px;
-  border-radius: 100px;
-  font-size: 15px;
-  font-weight: 700;
-  text-decoration: none;
-  transition: all 0.2s ease;
-  cursor: pointer;
-  border: none;
-}
-
-.btn-pill--primary {
-  background-color: #ff2d88;
-  color: white;
-}
-.btn-pill--primary:hover {
-  background-color: #e62378;
-}
-
-.btn-pill--outline {
-  background-color: transparent;
-  border: 1px solid #ff2d88;
-  color: #ff2d88;
-}
-.btn-pill--outline:hover {
-  background-color: rgba(255, 45, 136, 0.05);
-}
-
-* {
-  box-sizing: border-box;
+  background-color: var(--hora-bg);
+  color: var(--hora-navy);
 }
 
 a {
@@ -60,15 +65,190 @@ a {
   text-decoration: none;
 }
 
+h1, h2, h3, h4 {
+  color: var(--hora-navy);
+  letter-spacing: -0.02em;
+}
+
+::selection {
+  background: var(--hora-brand-tint);
+  color: var(--hora-brand-deep);
+}
+
+:focus-visible {
+  outline: 3px solid rgba(99, 102, 241, 0.35);
+  outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   App shell + ambient blobs (the soft mint / peach / blue shapes in the design)
+   -------------------------------------------------------------------------- */
+.app-shell {
+  position: relative;
+  overflow-x: clip;
+  background: var(--hora-bg);
+}
+
+.app-shell__blobs {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.app-shell__blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(2px);
+}
+
+.app-shell__blob--mint {
+  top: 90px;
+  left: -140px;
+  width: 340px;
+  height: 340px;
+  background: radial-gradient(circle at 60% 40%, var(--hora-cyan-soft), var(--hora-cyan-tint) 70%, transparent 72%);
+  opacity: 0.75;
+}
+
+.app-shell__blob--peach {
+  top: -60px;
+  right: 6%;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, var(--hora-peach), rgba(253, 226, 207, 0) 70%);
+  opacity: 0.8;
+}
+
+.app-shell__blob--teal {
+  top: 130px;
+  right: -230px;
+  width: 520px;
+  height: 520px;
+  background: radial-gradient(circle at 40% 40%, var(--hora-cyan-tint), rgba(223, 246, 251, 0) 68%);
+  opacity: 0.9;
+}
+
+.app-shell__blob--blue {
+  top: 760px;
+  left: -120px;
+  width: 260px;
+  height: 260px;
+  background: radial-gradient(circle at 60% 40%, rgba(59, 130, 246, 0.9), rgba(59, 130, 246, 0.15) 70%, transparent 72%);
+  opacity: 0.85;
+}
+
+.app-shell__blob--green {
+  top: 1500px;
+  right: -160px;
+  width: 460px;
+  height: 460px;
+  background: radial-gradient(circle at 40% 40%, var(--hora-brand-tint), rgba(224, 231, 255, 0) 68%);
+}
+
+.app-shell > main,
+.app-shell > footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* Navbar stays pinned to the top on every page */
+.app-shell > header.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+/* Anchored sections land below the sticky navbar */
+:target,
+[id] { scroll-margin-top: 96px; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* --------------------------------------------------------------------------
+   Buttons — green solid + navy outline (rounded-rect, as in the design)
+   -------------------------------------------------------------------------- */
+.btn-pill,
+.btn-theme {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 26px;
+  border-radius: var(--hora-radius-sm);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+}
+
+.btn-pill--primary,
+.btn-theme--primary {
+  background-color: var(--hora-brand);
+  color: #fff;
+  box-shadow: 0 8px 18px -8px rgba(99, 102, 241, 0.7);
+}
+.btn-pill--primary:hover,
+.btn-theme--primary:hover {
+  background-color: var(--hora-brand-dark);
+  transform: translateY(-1px);
+}
+
+.btn-pill--outline,
+.btn-theme--outline {
+  background-color: #fff;
+  border-color: var(--hora-navy);
+  color: var(--hora-navy);
+}
+.btn-pill--outline:hover,
+.btn-theme--outline:hover {
+  background-color: var(--hora-brand-wash);
+  border-color: var(--hora-brand);
+  color: var(--hora-brand-deep);
+}
+
+/* --------------------------------------------------------------------------
+   Eyebrow / pill labels
+   -------------------------------------------------------------------------- */
+.hero-eyebrow,
+.theme-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--hora-brand-tint);
+  color: var(--hora-brand-deep) !important;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* --------------------------------------------------------------------------
+   Page + section scaffolding
+   -------------------------------------------------------------------------- */
+.page-container {
+  background: transparent;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
 .feature-card-grid-bg {
   background-color: #ffffff;
-  background-image: 
-    linear-gradient(to right, #f1f5f9 1px, transparent 1px),
-    linear-gradient(to bottom, #f1f5f9 1px, transparent 1px);
-  background-size: 20px 20px;
-  border-radius: 12px;
-  border: 1px solid #e2e8f0;
-  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.05);
+  background-image:
+    linear-gradient(to right, var(--hora-brand-wash) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--hora-brand-wash) 1px, transparent 1px);
+  background-size: 22px 22px;
+  border-radius: var(--hora-radius-lg);
+  border: 1px solid var(--hora-line);
+  box-shadow: var(--hora-shadow);
   overflow: hidden;
   position: relative;
   display: flex;
@@ -76,171 +256,170 @@ a {
   justify-content: center;
 }
 
-/* --------------------------------------------------- */
-/* Zenpark Stacked Block System */
-/* --------------------------------------------------- */
-.page-container {
-  background: #ffffff;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
-
+/* Stacked block system (kept for legacy markup, restyled to the soft cards) */
 .design-block {
   width: 100%;
   max-width: 1280px;
   position: relative;
   overflow: hidden;
   background-color: #ffffff;
-  box-shadow: 0 10px 40px rgba(0,0,0,0.03);
-  margin-bottom: -40px; /* Create overlap */
+  box-shadow: var(--hora-shadow);
+  border-radius: var(--hora-radius-lg);
 }
+.design-block--hero,
+.design-block--light-right-skew { background: #fff; }
+.design-block--dark,
+.design-block--dark-alt { background-color: var(--hora-navy); color: #fff; }
+.design-block--green { background-color: var(--hora-brand); color: #fff; }
+.design-block-inner { padding: 80px 60px; }
 
-/* Add z-index so they stack correctly (top on bottom) */
-.page-container > .design-block:nth-child(1) { z-index: 5; }
-.page-container > .design-block:nth-child(2) { z-index: 4; }
-.page-container > .design-block:nth-child(3) { z-index: 3; }
-.page-container > .design-block:nth-child(4) { z-index: 2; }
-.page-container > .design-block:nth-child(5) { z-index: 1; }
-
-.design-block--hero {
-  border-radius: 40px 40px 160px 40px;
-}
-
-.design-block--light-right-skew {
-  border-radius: 40px 160px 40px 40px;
-}
-
-.design-block--dark {
-  background-color: #2b395f;
-  color: #ffffff;
-  border-radius: 40px 160px 40px 160px;
-}
-
-.design-block--dark-alt {
-  background-color: #1e293b;
-  color: #ffffff;
-  border-radius: 160px 40px 160px 40px;
-}
-
-.design-block--green {
-  background-color: #24b2a4;
-  color: #ffffff;
-  border-radius: 160px 40px 40px 40px;
-}
-
-/* Inner padding for all blocks */
-.design-block-inner {
-  padding: 80px 60px;
-}
-
-/* Global Card Styling for Features */
 .playful-feature {
-  border: 1px solid #e2e8f0;
-  border-radius: 40px;
-  padding: 40px 32px;
+  border: 1px solid var(--hora-line);
+  border-radius: var(--hora-radius-lg);
+  padding: 36px 28px;
   background-color: #ffffff;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.02);
-  transition: all 0.2s ease;
+  box-shadow: var(--hora-shadow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
   display: flex !important;
   flex-direction: column !important;
   align-items: center !important;
   text-align: center !important;
-  gap: 16px !important; /* Fixed gap to replace default margins */
+  gap: 16px !important;
 }
-
 .playful-feature__icon-container {
-  border-radius: 50% !important;
+  border-radius: 18px !important;
   width: 64px !important;
   height: 64px !important;
   margin-bottom: 8px !important;
 }
-
-/* Reset default browser margins that cause extra spacing */
 .playful-feature h3,
 .playful-feature h4,
-.playful-feature .playful-feature__title {
-  margin: 0 !important;
-}
-
+.playful-feature .playful-feature__title,
 .playful-feature p,
 .playful-feature .playful-feature__description,
-.playful-feature ul {
-  margin: 0 !important;
-}
-
+.playful-feature ul { margin: 0 !important; }
 .playful-feature:hover {
-  box-shadow: 0 10px 40px rgba(0,0,0,0.06);
+  box-shadow: var(--hora-shadow-lg);
   transform: translateY(-4px);
-  border-color: #cbd5e1;
+  border-color: var(--hora-brand-soft);
 }
 
 @media (max-width: 768px) {
-  .design-block { border-radius: 30px !important; }
+  .design-block { border-radius: 20px !important; }
   .design-block-inner { padding: 40px 20px; }
 }
 
-/* Ambient Background Illustrations System */
+/* Ambient illustrations — now a whisper behind the content */
 .ambient-bg-illu-container {
   position: relative !important;
   overflow: hidden !important;
 }
-
 .ambient-bg-illu {
   position: absolute;
   pointer-events: none;
   z-index: 0;
-  opacity: 0.15;
+  opacity: 0.12;
   user-select: none;
   transition: opacity 0.4s ease, transform 0.4s ease;
 }
-
 .ambient-bg-illu img {
   display: block;
   width: 100%;
   height: auto;
-  filter: drop-shadow(0 14px 28px rgba(124, 58, 237, 0.08));
 }
-
-.ambient-bg-illu--left {
-  left: -60px;
-  top: 40px;
-  width: 440px;
-  max-width: 32%;
-}
-
-.ambient-bg-illu--right {
-  right: -60px;
-  top: 50px;
-  width: 460px;
-  max-width: 34%;
-}
-
-.ambient-bg-illu--bottom-right {
-  right: -40px;
-  bottom: 0px;
-  width: 420px;
-  max-width: 30%;
-}
-
-.ambient-bg-illu--bottom-left {
-  left: -40px;
-  bottom: 0px;
-  width: 420px;
-  max-width: 30%;
-}
-
+.ambient-bg-illu--left { left: -60px; top: 40px; width: 440px; max-width: 32%; }
+.ambient-bg-illu--right { right: -60px; top: 50px; width: 460px; max-width: 34%; }
+.ambient-bg-illu--bottom-right { right: -40px; bottom: 0; width: 420px; max-width: 30%; }
+.ambient-bg-illu--bottom-left { left: -40px; bottom: 0; width: 420px; max-width: 30%; }
 .ambient-bg-illu--center-faded {
   left: 50%;
   transform: translateX(-50%);
   top: 30px;
   width: 600px;
   max-width: 60%;
-  opacity: 0.09;
+  opacity: 0.08;
 }
 
 @media (max-width: 900px) {
-  .ambient-bg-illu {
-    display: none !important;
+  .ambient-bg-illu { display: none !important; }
+  .app-shell__blob--mint,
+  .app-shell__blob--blue { opacity: 0.45; }
+}
+
+/* ==========================================================================
+   Responsive layer — tablet + phone
+   Many sections use inline grid / padding styles, so these rules target
+   those inline values (attribute selectors) to collapse them on small screens.
+   ========================================================================== */
+img, svg, video { max-width: 100%; }
+
+@media (max-width: 1024px) {
+  /* two-column inline grids -> single column */
+  [style*="1fr 1.6fr"],
+  [style*="1.2fr 1fr"],
+  [style*="minmax(400px"],
+  [style*="minmax(380px"] {
+    grid-template-columns: 1fr !important;
+    gap: 48px !important;
   }
+}
+
+@media (max-width: 768px) {
+  /* section rhythm */
+  section[style*="padding"] {
+    padding: 64px 20px !important;
+  }
+  h2[style*="font-size"] {
+    font-size: clamp(26px, 7.5vw, 34px) !important;
+    line-height: 1.2 !important;
+  }
+  h2[style*="font-size"] + p,
+  p[style*="font-size: 18px"] {
+    font-size: 16px !important;
+  }
+
+  /* purely decorative side diagram: skip on phones to keep the page short */
+  [style*="1fr 1.6fr"] > div:first-child { display: none !important; }
+
+  /* staggered feature cards: one column, no offset */
+  [style*="repeat(2, 1fr)"][style*="gap: 24px"] {
+    grid-template-columns: 1fr !important;
+  }
+  [style*="repeat(2, 1fr)"][style*="gap: 24px"] > div {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+  }
+  [style*="minmax(280px"] {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* wide fixed-size inline cards */
+  [style*="width: 320px"] {
+    width: 100% !important;
+    max-width: 320px;
+  }
+
+  /* hero collage + tiles */
+  .hero-clean__collage { height: 340px !important; margin-top: 8px; }
+  .hero-clean__collage .hero-tile { transform: scale(0.75); }
+  .hero-clean__illustration { min-height: 0 !important; }
+  .hero-clean__subtitle { max-width: 100% !important; }
+  .hero-clean .btn-theme,
+  .hero-clean .hero-buttons button { width: 100%; justify-content: center; }
+  .hero-buttons { flex-direction: column; align-items: stretch !important; }
+
+  .app-shell__blob--mint { width: 220px; height: 220px; left: -110px; }
+  .app-shell__blob--peach { width: 200px; height: 200px; }
+  .app-shell__blob--teal { width: 360px; height: 360px; right: -180px; }
+  .app-shell__blob--blue { display: none; }
+  .app-shell__blob--green { width: 280px; height: 280px; }
+
+  /* CTA bands + modal */
+  button[class*="btn-theme"] { max-width: 100%; }
+  .playful-feature { padding: 28px 20px; }
+}
+
+@media (max-width: 480px) {
+  .btn-pill, .btn-theme { padding: 12px 20px; font-size: 14px; }
+  .app-footer__badge img { max-width: 100%; height: auto; }
 }

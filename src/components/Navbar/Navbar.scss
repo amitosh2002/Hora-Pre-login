@@ -54,6 +54,7 @@
   }
 
   .l {
+    position: relative;
     padding: 7px 12px;
     border-radius: 999px;
     color: var(--mute, #5a6072);
@@ -62,9 +63,24 @@
     text-decoration: none;
     transition: color 0.15s ease;
 
-    &:hover,
+    &:hover {
+      color: var(--ink, #0f1117);
+    }
+
     &.l--active {
       color: var(--ink, #0f1117);
+      font-weight: 600;
+
+      &::after {
+        content: "";
+        position: absolute;
+        left: 12px;
+        right: 12px;
+        bottom: 2px;
+        height: 2px;
+        border-radius: 2px;
+        background: var(--brand2, #4f46e5);
+      }
     }
   }
 
@@ -85,7 +101,8 @@
   }
 
   @media (max-width: 760px) {
-    .l {
+    .l,
+    .nav-cta {
       display: none;
     }
 

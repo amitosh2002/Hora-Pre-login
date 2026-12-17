@@ -1,4 +1,5 @@
 import React from 'react';
+import SectionDivider from '../../../components/SectionDivider/SectionDivider';
 import {
   Clock,
   Zap,
@@ -50,7 +51,7 @@ export default function GitHubServicePage() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
-              style={{ color: '#8b5cf6', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '16px', fontSize: '14px' }}
+              style={{ marginBottom: '20px' }}
             >
               Integrations
             </motion.div>
@@ -60,7 +61,6 @@ export default function GitHubServicePage() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.1 }}
-              style={{ fontSize: '48px' }}
             >
               Wired directly into GitHub — not bolted on.
             </motion.h1>
@@ -75,7 +75,7 @@ export default function GitHubServicePage() {
             </motion.p>
             
             <motion.button 
-              className="btn-purple"
+              className="btn-theme btn-theme--primary"
               onClick={() => window.location.href = 'https://app.hora.team'}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -139,7 +139,7 @@ export default function GitHubServicePage() {
                    <rect width="400" height="250" fill="url(#gh1)" />
                    
                    {/* GitHub Branch Event UI */}
-                   <rect x="50" y="80" width="120" height="90" rx="12" fill="#ffffff" filter="drop-shadow(0 10px 15px rgba(59,130,246,0.1))" stroke="#bfdbfe" strokeWidth="2" />
+                   <rect x="50" y="80" width="120" height="90" rx="12" fill="#ffffff" filter="drop-shadow(0 10px 15px rgba(59, 130, 246,0.1))" stroke="#bfdbfe" strokeWidth="2" />
                    <circle cx="80" cy="110" r="10" fill="#3b82f6" />
                    <circle cx="80" cy="140" r="10" fill="#93c5fd" />
                    <path d="M 80 120 L 80 130" fill="none" stroke="#60a5fa" strokeWidth="2" />
@@ -180,16 +180,16 @@ export default function GitHubServicePage() {
                    <rect width="400" height="250" fill="url(#gh2)" />
                    
                    {/* Workflow Run UI */}
-                   <rect x="50" y="70" width="130" height="110" rx="12" fill="#ffffff" filter="drop-shadow(0 10px 15px rgba(168,85,247,0.1))" stroke="#e9d5ff" strokeWidth="2" />
-                   <rect x="70" y="90" width="90" height="20" rx="4" fill="#faf5ff" />
-                   <circle cx="80" cy="100" r="4" fill="#a855f7" />
-                   <rect x="95" y="96" width="50" height="8" rx="4" fill="#d8b4fe" />
+                   <rect x="50" y="70" width="130" height="110" rx="12" fill="#ffffff" filter="drop-shadow(0 10px 15px rgba(99, 102, 241,0.1))" stroke="#dfe4ff" strokeWidth="2" />
+                   <rect x="70" y="90" width="90" height="20" rx="4" fill="#f8f9ff" />
+                   <circle cx="80" cy="100" r="4" fill="#6366f1" />
+                   <rect x="95" y="96" width="50" height="8" rx="4" fill="#c7d2fe" />
                    
-                   <rect x="70" y="115" width="90" height="20" rx="4" fill="#faf5ff" />
-                   <circle cx="80" cy="125" r="4" fill="#a855f7" />
-                   <rect x="95" y="121" width="40" height="8" rx="4" fill="#d8b4fe" />
+                   <rect x="70" y="115" width="90" height="20" rx="4" fill="#f8f9ff" />
+                   <circle cx="80" cy="125" r="4" fill="#6366f1" />
+                   <rect x="95" y="121" width="40" height="8" rx="4" fill="#c7d2fe" />
                    
-                   <rect x="70" y="140" width="90" height="20" rx="4" fill="#faf5ff" />
+                   <rect x="70" y="140" width="90" height="20" rx="4" fill="#f8f9ff" />
                    <circle cx="80" cy="150" r="4" fill="#d1d5db" />
                    <rect x="95" y="146" width="60" height="8" rx="4" fill="#f3f4f6" />
                    
@@ -198,9 +198,9 @@ export default function GitHubServicePage() {
                    
                    {/* Deploy Frequency Graphic */}
                    <rect x="250" y="70" width="100" height="110" rx="12" fill="#ffffff" filter="drop-shadow(0 10px 15px rgba(0,0,0,0.05))" stroke="#e2e8f0" strokeWidth="1" />
-                   <path d="M 270 140 L 290 120 L 310 130 L 330 90" fill="none" stroke="#a855f7" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-                   <circle cx="330" cy="90" r="5" fill="#a855f7" />
-                   <circle cx="270" cy="140" r="4" fill="#d8b4fe" />
+                   <path d="M 270 140 L 290 120 L 310 130 L 330 90" fill="none" stroke="#6366f1" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+                   <circle cx="330" cy="90" r="5" fill="#6366f1" />
+                   <circle cx="270" cy="140" r="4" fill="#c7d2fe" />
                    <text x="300" y="165" fontSize="16" fill="#1e293b" fontFamily="sans-serif" fontWeight="800" textAnchor="middle">4.2/day</text>
                  </svg>
               </div>
@@ -226,13 +226,13 @@ export default function GitHubServicePage() {
                    <rect width="400" height="250" fill="url(#gh3)" />
                    
                    {/* Revert Event UI */}
-                   <rect x="50" y="80" width="120" height="90" rx="12" fill="#ffffff" filter="drop-shadow(0 10px 15px rgba(236,72,153,0.1))" stroke="#fbcfe8" strokeWidth="2" />
+                   <rect x="50" y="80" width="120" height="90" rx="12" fill="#ffffff" filter="drop-shadow(0 10px 15px rgba(236,72,153,0.1))" stroke="#bdeaf3" strokeWidth="2" />
                    
                    {/* Alert Icon */}
-                   <path d="M 110 95 L 125 125 L 95 125 Z" fill="#fdf2f8" stroke="#ec4899" strokeWidth="2" strokeLinejoin="round" />
-                   <path d="M 110 105 L 110 115 M 110 120 L 110 122" fill="none" stroke="#ec4899" strokeWidth="2" strokeLinecap="round" />
+                   <path d="M 110 95 L 125 125 L 95 125 Z" fill="#f1f3ff" stroke="#06b6d4" strokeWidth="2" strokeLinejoin="round" />
+                   <path d="M 110 105 L 110 115 M 110 120 L 110 122" fill="none" stroke="#06b6d4" strokeWidth="2" strokeLinecap="round" />
                    
-                   <rect x="70" y="140" width="80" height="12" rx="4" fill="#fdf2f8" />
+                   <rect x="70" y="140" width="80" height="12" rx="4" fill="#f1f3ff" />
                    
                    {/* Transform arrow */}
                    <path d="M 190 125 L 220 125 M 215 120 L 220 125 L 215 130" fill="none" stroke="#94a3b8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
@@ -240,8 +240,8 @@ export default function GitHubServicePage() {
                    {/* Failure Rate Metric Box */}
                    <rect x="240" y="80" width="110" height="90" rx="12" fill="#ffffff" filter="drop-shadow(0 10px 15px rgba(0,0,0,0.05))" stroke="#e2e8f0" strokeWidth="1" />
                    
-                   <path d="M 260 130 L 280 130 L 290 100 L 305 135 L 320 130" fill="none" stroke="#ec4899" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                   <circle cx="290" cy="100" r="4" fill="#ec4899" />
+                   <path d="M 260 130 L 280 130 L 290 100 L 305 135 L 320 130" fill="none" stroke="#06b6d4" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                   <circle cx="290" cy="100" r="4" fill="#06b6d4" />
                    
                    <text x="295" y="155" fontSize="16" fill="#1e293b" fontFamily="sans-serif" fontWeight="800" textAnchor="middle">1.8%</text>
                  </svg>
@@ -268,14 +268,14 @@ export default function GitHubServicePage() {
                    <rect width="400" height="250" fill="url(#gh4)" />
                    
                    {/* Manifest chips & PRs UI */}
-                   <rect x="40" y="75" width="130" height="100" rx="12" fill="#ffffff" filter="drop-shadow(0 10px 15px rgba(139,92,246,0.1))" stroke="#ddd6fe" strokeWidth="2" />
-                   <rect x="55" y="90" width="100" height="18" rx="4" fill="#f5f3ff" />
-                   <circle cx="65" cy="99" r="4" fill="#8b5cf6" />
-                   <text x="75" y="103" fontSize="9" fontWeight="700" fill="#7c3aed" fontFamily="sans-serif">package.json: node</text>
+                   <rect x="40" y="75" width="130" height="100" rx="12" fill="#ffffff" filter="drop-shadow(0 10px 15px rgba(99, 102, 241,0.1))" stroke="#cfd5fd" strokeWidth="2" />
+                   <rect x="55" y="90" width="100" height="18" rx="4" fill="#f5f6ff" />
+                   <circle cx="65" cy="99" r="4" fill="#6366f1" />
+                   <text x="75" y="103" fontSize="9" fontWeight="700" fill="#4f46e5" fontFamily="sans-serif">package.json: node</text>
                    
-                   <rect x="55" y="115" width="100" height="18" rx="4" fill="#f5f3ff" />
-                   <circle cx="65" cy="124" r="4" fill="#8b5cf6" />
-                   <text x="75" y="128" fontSize="9" fontWeight="700" fill="#7c3aed" fontFamily="sans-serif">docker-compose.yml</text>
+                   <rect x="55" y="115" width="100" height="18" rx="4" fill="#f5f6ff" />
+                   <circle cx="65" cy="124" r="4" fill="#6366f1" />
+                   <text x="75" y="128" fontSize="9" fontWeight="700" fill="#4f46e5" fontFamily="sans-serif">docker-compose.yml</text>
                    
                    <rect x="55" y="140" width="100" height="18" rx="4" fill="#f0fdf4" />
                    <circle cx="65" cy="149" r="4" fill="#10b981" />
@@ -285,9 +285,9 @@ export default function GitHubServicePage() {
                    <path d="M 185 125 L 215 125 M 210 120 L 215 125 L 210 130" fill="none" stroke="#94a3b8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                    
                    {/* Friday Recommendation Score Card */}
-                   <rect x="230" y="75" width="130" height="100" rx="12" fill="#ffffff" filter="drop-shadow(0 10px 15px rgba(0,0,0,0.05))" stroke="#c4b5fd" strokeWidth="1.5" />
-                   <rect x="245" y="90" width="100" height="22" rx="6" fill="#ede9fe" />
-                   <text x="295" y="105" fontSize="10" fontWeight="700" fill="#6b21a8" fontFamily="sans-serif" textAnchor="middle">Friday Score: 87</text>
+                   <rect x="230" y="75" width="130" height="100" rx="12" fill="#ffffff" filter="drop-shadow(0 10px 15px rgba(0,0,0,0.05))" stroke="#c7d2fe" strokeWidth="1.5" />
+                   <rect x="245" y="90" width="100" height="22" rx="6" fill="#e0e7ff" />
+                   <text x="295" y="105" fontSize="10" fontWeight="700" fill="#3730a3" fontFamily="sans-serif" textAnchor="middle">Friday Score: 87</text>
                    <text x="295" y="132" fontSize="12" fill="#1e293b" fontFamily="sans-serif" fontWeight="800" textAnchor="middle">Priya (Rank #1)</text>
                    <text x="295" y="152" fontSize="10" fill="#10b981" fontFamily="sans-serif" fontWeight="600" textAnchor="middle">Auto-assign eligible</text>
                  </svg>
@@ -307,14 +307,7 @@ export default function GitHubServicePage() {
         
         {/* Top Header */}
         <div style={{ textAlign: 'center', maxWidth: '800px', margin: '0 auto 80px auto' }}>
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '8px 16px', background: '#fef2f2', color: '#ef4444', borderRadius: '100px', fontSize: '14px', fontWeight: 600, marginBottom: '24px', border: '1px solid #fee2e2' }}
-          >
-            <span style={{ fontSize: '18px' }}>⚡</span> Self-hosted runners
-          </motion.div>
+          <SectionDivider icon={<span aria-hidden="true">⚡</span>}>Self-hosted runners</SectionDivider>
           
           <motion.h2 
             initial={{ opacity: 0, y: 20 }}
@@ -350,8 +343,8 @@ export default function GitHubServicePage() {
              <svg viewBox="0 0 500 600" style={{ width: '100%', maxWidth: '450px', height: 'auto', filter: 'drop-shadow(0 20px 40px rgba(0,0,0,0.05))' }}>
                 <defs>
                   <linearGradient id="serverGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#8b5cf6" />
-                    <stop offset="100%" stopColor="#ec4899" />
+                    <stop offset="0%" stopColor="#6366f1" />
+                    <stop offset="100%" stopColor="#06b6d4" />
                   </linearGradient>
                   <linearGradient id="cloudGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                     <stop offset="0%" stopColor="#3b82f6" />
@@ -397,9 +390,9 @@ export default function GitHubServicePage() {
                 <circle cx="350" cy="380" r="5" fill="#e2e8f0" />
                 
                 {/* Central Data Stream */}
-                <path d="M 250 200 L 250 480" fill="none" stroke="#8b5cf6" strokeWidth="4" />
-                <circle cx="250" cy="480" r="8" fill="#8b5cf6" />
-                <circle cx="250" cy="480" r="24" fill="none" stroke="#8b5cf6" strokeWidth="2" opacity="0.4" />
+                <path d="M 250 200 L 250 480" fill="none" stroke="#6366f1" strokeWidth="4" />
+                <circle cx="250" cy="480" r="8" fill="#6366f1" />
+                <circle cx="250" cy="480" r="24" fill="none" stroke="#6366f1" strokeWidth="2" opacity="0.4" />
              </svg>
           </motion.div>
           
@@ -413,7 +406,7 @@ export default function GitHubServicePage() {
                transition={{ duration: 0.5 }}
                style={{ padding: '32px', background: '#ffffff', borderRadius: '24px', border: '1px solid #e2e8f0', boxShadow: '0 10px 30px rgba(0,0,0,0.03)' }}
              >
-               <div style={{ width: '48px', height: '48px', borderRadius: '12px', background: '#f3e8ff', color: '#8b5cf6', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '20px' }}>
+               <div style={{ width: '48px', height: '48px', borderRadius: '12px', background: '#e8ecff', color: '#6366f1', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '20px' }}>
                  <Server size={24} />
                </div>
                <p style={{ fontSize: '16px', color: '#1e293b', fontWeight: 600, lineHeight: 1.6, margin: 0 }}>
@@ -428,7 +421,7 @@ export default function GitHubServicePage() {
                transition={{ duration: 0.5, delay: 0.1 }}
                style={{ padding: '32px', background: '#ffffff', borderRadius: '24px', border: '1px solid #e2e8f0', boxShadow: '0 10px 30px rgba(0,0,0,0.03)' }}
              >
-               <div style={{ width: '48px', height: '48px', borderRadius: '12px', background: '#f3e8ff', color: '#8b5cf6', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '20px' }}>
+               <div style={{ width: '48px', height: '48px', borderRadius: '12px', background: '#e8ecff', color: '#6366f1', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '20px' }}>
                  <Activity size={24} />
                </div>
                <p style={{ fontSize: '16px', color: '#1e293b', fontWeight: 600, lineHeight: 1.6, margin: 0 }}>
@@ -443,7 +436,7 @@ export default function GitHubServicePage() {
                transition={{ duration: 0.5, delay: 0.2 }}
                style={{ padding: '32px', background: '#ffffff', borderRadius: '24px', border: '1px solid #e2e8f0', boxShadow: '0 10px 30px rgba(0,0,0,0.03)' }}
              >
-               <div style={{ width: '48px', height: '48px', borderRadius: '12px', background: '#f3e8ff', color: '#8b5cf6', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '20px' }}>
+               <div style={{ width: '48px', height: '48px', borderRadius: '12px', background: '#e8ecff', color: '#6366f1', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '20px' }}>
                  <Zap size={24} />
                </div>
                <p style={{ fontSize: '16px', color: '#1e293b', fontWeight: 600, lineHeight: 1.6, margin: 0 }}>
@@ -456,13 +449,13 @@ export default function GitHubServicePage() {
       </section>
 
       {/* CTA Band */}
-      <section className="ambient-bg-illu-container" style={{ padding: '80px 40px', textAlign: 'center', background: '#8b5cf6', color: 'white', position: 'relative', overflow: 'hidden' }}>
+      <section className="ambient-bg-illu-container" style={{ padding: '80px 40px', textAlign: 'center', background: 'linear-gradient(135deg, #6366f1, #4f46e5)', color: 'white', position: 'relative', overflow: 'hidden' }}>
         <img src={launchShipSvg} alt="" className="ambient-bg-illu ambient-bg-illu--bottom-right" aria-hidden="true" style={{ opacity: 0.15, filter: 'brightness(0) invert(1)', width: '300px', bottom: '-20px', right: '5%' }} />
         <div style={{ position: 'relative', zIndex: 1 }}>
           <h2 style={{ fontSize: '36px', fontWeight: 800, marginBottom: '16px' }}>Connect your org in under two minutes.</h2>
           <p style={{ fontSize: '18px', opacity: 0.9, marginBottom: '32px' }}>No YAML to write by hand — Hora handles the wiring.</p>
           <button 
-            style={{ background: 'white', color: '#8b5cf6', padding: '16px 32px', borderRadius: '8px', fontWeight: 700, fontSize: '16px', border: 'none', cursor: 'pointer' }}
+            style={{ background: 'white', color: '#6366f1', padding: '14px 28px', borderRadius: '6px', fontWeight: 700, fontSize: '16px', border: 'none', cursor: 'pointer' }}
             onClick={() => window.location.href = 'https://app.hora.team'}
           >
             Connect GitHub
