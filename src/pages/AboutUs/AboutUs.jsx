@@ -12,7 +12,7 @@ import launchShipSvg from '../../assets/illustrations/undraw_launch_ship.svg';
 
 export default function AboutUs() {
   const navigate = useNavigate();
-  const [activeMilestone, setActiveMilestone] = React.useState(3);
+  const [activeMilestone, setActiveMilestone] = React.useState(5);
 
   const values = [
     {
@@ -39,8 +39,9 @@ export default function AboutUs() {
     { status: 'Shipped', title: 'Multi-tenant architecture', description: 'Org-scoped data across the platform, so teams of any size can run on Hora without data crossing boundaries.' },
     { status: 'Shipped', title: 'SprintFlowBoardV2', description: 'A flow-based board that mirrors real delivery stages instead of a generic three-column layout.' },
     { status: 'Shipped', title: 'Slash commands in chat', description: 'Pull live project data into conversation instead of typing status updates by hand.' },
-    { status: 'In progress', title: 'Hora Matrix v3', description: 'A full redesign of repo-level analytics — deterministic DORA metrics, no AI in the calculation path.' },
-    { status: 'Planned', title: 'AI-generated test coverage on every PR', description: 'Not just a deploy gate — checks that run and report on every pull request.' },
+    { status: 'Shipped', title: 'Hora Metrics & DORA Metrics', description: 'Deterministic repo-level delivery analytics — deployment frequency, lead time, CFR, and MTTR, with no AI in the calculation path.' },
+    { status: 'Shipped', title: 'Friday AI Project Manager', description: 'Automated ticket routing and auto-assignment powered by verified code context, repo signals, and sprint headroom.' },
+    { status: 'In progress', title: 'Marketplace', description: 'Curated developer integrations, workflows, and extensions built directly into your Hora workspace.' },
   ];
 
   const buildPrinciples = [
@@ -367,21 +368,6 @@ export default function AboutUs() {
                 </motion.div>
               ))}
             </div>
-        </div>
-      </section>
-
-      {/* CTA Band */}
-      <section className="ambient-bg-illu-container" style={{ padding: '80px 40px', textAlign: 'center', background: '#1e1b4b', color: 'white', position: 'relative', overflow: 'hidden' }}>
-        <img src={launchShipSvg} alt="" className="ambient-bg-illu ambient-bg-illu--bottom-right" aria-hidden="true" style={{ opacity: 0.12, filter: 'brightness(0) invert(1)', width: '300px', bottom: '-20px', right: '4%' }} />
-        <div style={{ position: 'relative', zIndex: 1 }}>
-          <h2 style={{ fontSize: '36px', fontWeight: 800, marginBottom: '16px' }}>Come build with us.</h2>
-          <p style={{ fontSize: '18px', opacity: 0.9, marginBottom: '32px', color: '#cbd5e1' }}>We're always looking for engineers who care about this kind of detail.</p>
-          <button 
-            style={{ background: '#6366f1', color: 'white', padding: '14px 28px', borderRadius: '6px', fontWeight: 700, fontSize: '16px', border: 'none', cursor: 'pointer' }}
-            onClick={() => navigate('/careers')}
-          >
-            View Open Roles
-          </button>
         </div>
       </section>
     </div>

@@ -414,7 +414,7 @@ export default function FridayVideoDemo({
     <section className="fvd" ref={rootRef}>
       <div className="fvd__container">
         <header className="fvd__header">
-          <SectionDivider icon={<Sparkles size={14} />}>{badge}</SectionDivider>
+          <p className="eye">{badge}</p>
           <h2 className="fvd__title">{heading}</h2>
           <p className="fvd__subtitle">{subtitle}</p>
           {articleHref && <Link className="fvd__link" to={articleHref}>Read the full breakdown <ArrowUpRight size={15} /></Link>}
@@ -427,11 +427,15 @@ export default function FridayVideoDemo({
             aria-label="Animated demo of Friday assigning a ticket"
             onClick={() => setPaused((v) => !v)}
           >
-            <div className="fvd__brand">
-              <img src={HORA_LOGO} alt="" className="fvd__logo" />
-              Friday on Hora
-            </div>
-            <div className="fvd__url">app.hora.team / sprint-24 / friday-evaluation</div>
+            {pos.i !== 1 && (
+              <>
+                <div className="fvd__brand">
+                  <img src={HORA_LOGO} alt="" className="fvd__logo" />
+                  Friday on Hora
+                </div>
+                <div className="fvd__url">app.hora.team / sprint-24 / friday-evaluation</div>
+              </>
+            )}
 
             <div className="fvd__scene" key={`${pos.i}-${pos.run}`}>
               <View t={timed ? pos.el : 0} duration={scene.duration} />
